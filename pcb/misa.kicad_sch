@@ -27780,28 +27780,6 @@
 			)
 		)
 	)
-	(global_label "VREG_2V7"
-		(shape input)
-		(at 452.12 41.91 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "7ce1ce75-7f6a-4352-b986-7297fc49202c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 464.358 41.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "DEBUG0"
 		(shape input)
 		(at 88.9 220.98 270)
