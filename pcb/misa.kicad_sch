@@ -14164,6 +14164,42 @@
 						)
 					)
 				)
+				(pin no_connect line
+					(at -25.4 -31.75 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at -25.4 -34.29 0)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "31"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 				(pin power_in line
 					(at -3.81 -54.61 90)
 					(length 2.54)
@@ -40333,7 +40369,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.nxp.com/docs/en/reference-manual/MC68000UM.pdf"
+		(property "Datasheet" ""
 			(at 95.25 96.52 0)
 			(effects
 				(font
@@ -40342,7 +40378,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "16/32-bit microprocessor, 16-bit external data bus, 23-bit external address bus (effectively 24-bit), DIP-64 (900 mil, case 754-01)"
+		(property "Description" ""
 			(at 95.25 96.52 0)
 			(effects
 				(font
@@ -40548,6 +40584,12 @@
 		)
 		(pin "67"
 			(uuid "555559ea-3720-4591-87e8-74933e0b3361")
+		)
+		(pin "31"
+			(uuid "215a8c00-3ec1-4986-b82f-a21fc2afbd49")
+		)
+		(pin "18"
+			(uuid "63ca8e71-a81b-4405-a0a9-94bdf9732c7e")
 		)
 		(instances
 			(project ""
