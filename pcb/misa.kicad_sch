@@ -20482,6 +20482,16 @@
 	)
 	(wire
 		(pts
+			(xy 367.03 172.72) (xy 378.46 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5fbdc38f-03f0-4d96-93d7-334d7583b599")
+	)
+	(wire
+		(pts
 			(xy 247.65 229.87) (xy 252.73 229.87)
 		)
 		(stroke
@@ -29198,7 +29208,7 @@
 	)
 	(global_label "MPUCLOCK"
 		(shape output)
-		(at 378.46 172.72 180)
+		(at 359.41 172.72 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -29208,7 +29218,7 @@
 		)
 		(uuid "a5983276-5bdf-4e49-9315-7b53d6006b31")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 365.2543 172.72 0)
+			(at 346.2043 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -51142,6 +51152,74 @@
 			(project "misa"
 				(path "/955ca92a-cd7e-40bb-8bd1-6bb72f67c183"
 					(reference "#PWR08")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 363.22 172.72 90)
+		(mirror x)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a8aea02d-5568-41a0-aea5-8ca7ab4995c7")
+		(property "Reference" "R76"
+			(at 363.22 179.07 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "33R"
+			(at 363.22 176.53 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 363.22 170.942 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 363.22 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 363.22 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "aa8eddd1-dd02-42b5-b748-18b04b94eb01")
+		)
+		(pin "2"
+			(uuid "5104cc2e-8225-42e4-9001-2434cada1636")
+		)
+		(instances
+			(project "misa"
+				(path "/955ca92a-cd7e-40bb-8bd1-6bb72f67c183"
+					(reference "R76")
 					(unit 1)
 				)
 			)
