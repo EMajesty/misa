@@ -20,26 +20,26 @@ PIN  27 =  A22
 PIN  28 =  A23 
 PIN   2 =  AS_N 
 PIN  39 =  BERR_N 
-PIN  58 =  CF_CS0_N 
-PIN  60 =  CF_CS1_N 
-PIN  64 =  CF_IORDY 
-PIN  65 =  CF_IRQ 
-PIN  61 =  CF_RD_N 
-PIN  63 =  CF_WR_N 
+PIN  61 =  CF_CS0_N 
+PIN  63 =  CF_CS1_N 
+PIN  67 =  CF_IORDY 
+PIN  68 =  CF_IRQ 
+PIN  64 =  CF_RD_N 
+PIN  65 =  CF_WR_N 
 PIN  36 =  D0 
-PIN  77 =  DEBUG0 
-PIN  79 =  DEBUG1 
+PIN  80 =  DEBUG0 
+PIN  81 =  DEBUG1 
 PIN  37 =  DTACK_N 
-PIN  70 =  EXP_CS0_N 
-PIN  73 =  EXP_CS1_N 
-PIN  74 =  EXP_IRQ0_N 
-PIN  75 =  EXP_IRQ1_N 
-PIN  76 =  EXP_WAIT_N 
+PIN  74 =  EXP_CS0_N 
+PIN  75 =  EXP_CS1_N 
+PIN  76 =  EXP_IRQ0_N 
+PIN  77 =  EXP_IRQ1_N 
+PIN  79 =  EXP_WAIT_N 
 PIN  29 =  FC0 
 PIN  30 =  FC1 
 PIN  31 =  FC2 
-PIN  68 =  IO_RD_N 
-PIN  69 =  IO_WR_N 
+PIN  70 =  IO_RD_N 
+PIN  73 =  IO_WR_N 
 PIN  41 =  IPL0_N 
 PIN  44 =  IPL1_N 
 PIN  45 =  IPL2_N 
@@ -54,14 +54,14 @@ PIN  48 =  ROMH_CS_N
 PIN  46 =  ROML_CS_N 
 PIN  49 =  ROM_OE_N 
 PIN  35 =  RW_RD 
-PIN  80 =  SPARE0 
-PIN  81 =  SPARE1 
 PIN   1 =  SYS_INIT 
-PIN  55 =  UART_CS_N 
-PIN  56 =  UART_DTACK_N 
-PIN  57 =  UART_IRQ_N 
+PIN  55 =  UART0_CS_N 
+PIN  56 =  UART0_DTACK_N 
+PIN  57 =  UART1_CS_N 
+PIN  58 =  UART1_DTACK_N 
+PIN  60 =  UART_IRQ_N 
 PIN  33 =  UDS_N 
-PIN  67 =  VID_CS_N 
+PIN  69 =  VID_CS_N 
 PIN  40 =  VPA_N 
 PIN   0 =  beat 
 PIN   0 =  cf0_sel 
@@ -108,12 +108,15 @@ PIN   0 =  slow_delay
 PIN   0 =  slow_sel 
 PIN   0 =  strobe_on 
 PIN   0 =  sys_sel 
-PIN   0 =  uart_ack_meta 
-PIN   0 =  uart_ack_sync 
+PIN   0 =  uart0_ack_meta 
+PIN   0 =  uart0_ack_sync 
+PIN   0 =  uart0_sel 
+PIN   0 =  uart1_ack_meta 
+PIN   0 =  uart1_ack_sync 
+PIN   0 =  uart1_sel 
 PIN   0 =  uart_delay 
 PIN   0 =  uart_req_meta 
 PIN   0 =  uart_req_sync 
-PIN   0 =  uart_sel 
 PIN   0 =  vid_sel 
 %END
 
@@ -235,14 +238,13 @@ ROM_OE_N =>
     !rom_sel
   # fault
 
-SPARE0 =>
-    done
+UART0_CS_N =>
+    !uart0_sel
+  # !select_on
+  # fault
 
-SPARE1 =>
-    !done & !fault & slow_sel
-
-UART_CS_N =>
-    !uart_sel
+UART1_CS_N =>
+    !uart1_sel
   # !select_on
   # fault
 
@@ -578,7 +580,8 @@ low_mem =>
 mapped =>
     rom_sel
   # ram_sel
-  # uart_sel
+  # uart0_sel
+  # uart1_sel
   # cf0_sel
   # cf1_sel
   # vid_sel
@@ -613,8 +616,11 @@ p_exp1 =>
 p_sys =>
     !A12 & A13 & A14 & !A15 & io_base
 
-p_uart =>
+p_uart0 =>
     !A12 & !A13 & !A14 & !A15 & io_base
+
+p_uart1 =>
+    A12 & A13 & A14 & !A15 & io_base
 
 p_vid =>
     A12 & A13 & !A14 & !A15 & io_base
@@ -635,7 +641,8 @@ ram_visible.ck  =>
 
 ready =>
     fast_delay & fast_sel
-  # uart_ack_sync & uart_delay & uart_sel
+  # uart1_ack_sync & uart1_sel & uart_delay
+  # uart0_ack_sync & uart0_sel & uart_delay
   # slow_delay & vid_sel
   # exp_ready_sync & exp_sel & slow_delay
   # cf_ready_sync & cf_sel & slow_delay
@@ -699,25 +706,51 @@ strobe_on.ck  =>
 sys_sel =>
     !A1 & !A2 & !A3 & !A4 & !A5 & !A6 & !A7 & !A12 & A13 & A14 & !A15 & FC2 & !LDS_N & !RW_RD & UDS_N & io_base
 
-uart_ack_meta.d  =>
-    !UART_DTACK_N
+uart0_ack_meta.d  =>
+    !UART0_DTACK_N
 
-uart_ack_meta.ar  =>
+uart0_ack_meta.ar  =>
     SYS_INIT
   # !RESET_N
 
-uart_ack_meta.ck  =>
+uart0_ack_meta.ck  =>
     MCLK
 
-uart_ack_sync.d  =>
-    uart_ack_meta
+uart0_ack_sync.d  =>
+    uart0_ack_meta
 
-uart_ack_sync.ar  =>
+uart0_ack_sync.ar  =>
     SYS_INIT
   # !RESET_N
 
-uart_ack_sync.ck  =>
+uart0_ack_sync.ck  =>
     MCLK
+
+uart0_sel =>
+    !A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base
+
+uart1_ack_meta.d  =>
+    !UART1_DTACK_N
+
+uart1_ack_meta.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+uart1_ack_meta.ck  =>
+    MCLK
+
+uart1_ack_sync.d  =>
+    uart1_ack_meta
+
+uart1_ack_sync.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+uart1_ack_sync.ck  =>
+    MCLK
+
+uart1_sel =>
+    A12 & A13 & A14 & !A15 & !LDS_N & UDS_N & io_base
 
 uart_delay =>
     cnt7
@@ -747,9 +780,6 @@ uart_req_sync.ar  =>
 
 uart_req_sync.ck  =>
     MCLK
-
-uart_sel =>
-    !A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base
 
 vid_sel =>
     A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base
