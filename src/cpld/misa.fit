@@ -1,4 +1,4 @@
-Atmel ATF1508 Fitter Version 1918 ,running Fri Dec 18 12:10:24 2026
+Atmel ATF1508 Fitter Version 1918 ,running Fri Dec 18 12:14:16 2026
 
 
 
@@ -19,12 +19,14 @@ fit1508 Z:\home\emaj\git\misa\src\cpld\misa.tt2
  Device_name = PLCC84
  Tech_name = ATF1508AS 
  Package_type = PLCC
- Preassignment = try 
+ Preassignment = keep 
  Security_mode = OFF
  Pin-Keeper = OFF
  supporter = CUPL
  optimize = ON
- Xor_synthesis = OFF
+ Soft_buffer = 
+beat io_base inc mapped 
+ Xor_synthesis =  ON
  Foldback_logic = OFF
  Cascade_logic = OFF
  Output_fast = ON
@@ -55,10 +57,6 @@ Info: Z:\home\emaj\git\misa\src\cpld\misa uses 95% of the pins available in devi
 ---------------------------------------------------------
  Fitter_Pass 1, Preassign = KEEP, LOGIC_DOUBLING : OFF 
  ... 
- ## Warning : Placement fail 
----------------------------------------------------------
- Fitter_Pass 2, Preassign = KEEP, CASCADE_LOGIC : (TRY) 
- ... 
 
 Performing global Output Enable pin assignments ...
 
@@ -80,139 +78,111 @@ AS_N assigned to pin  2
 MCLK assigned to pin  83
 SYS_INIT assigned to pin  1
 RESET_N assigned to pin  84
-cnt2.AR equation needs patching.
-strobe_on.AR equation needs patching.
-select_on.AR equation needs patching.
-cnt7.AR equation needs patching.
-DEBUG1.AR equation needs patching.
-cnt5.AR equation needs patching.
-cnt4.AR equation needs patching.
-cnt6.AR equation needs patching.
-cnt3.AR equation needs patching.
-SPARE0.AR equation needs patching.
-cnt0.AR equation needs patching.
-cnt1.AR equation needs patching.
-12 control equations need patching
 
 Attempt to place floating signals ...
 ------------------------------------
 A12 is placed at pin 12 (MC 3)
 A7 is placed at pin 11 (MC 5)
 A6 is placed at pin 10 (MC 6)
-cf_ready_sync is placed at feedback node 606 (MC 6)
-sys_sel is placed at foldback expander node 306 (MC 6)
 A5 is placed at pin 9 (MC 8)
-Com_Ctrl_223 is placed at foldback expander node 308 (MC 8)
-fast_sel is placed at foldback expander node 309 (MC 9)
-exp_sel is placed at foldback expander node 310 (MC 10)
+FB_247 is placed at foldback expander node 310 (MC 10)
 A4 is placed at pin 8 (MC 11)
-cf_sel is placed at foldback expander node 311 (MC 11)
+uart_sel is placed at foldback expander node 311 (MC 11)
+mapped is placed at feedback node 612 (MC 12)
+vid_sel is placed at foldback expander node 312 (MC 12)
 A3 is placed at pin 6 (MC 13)
 cf_req_meta is placed at feedback node 613 (MC 13)
-exp1_sel is placed at foldback expander node 313 (MC 13)
+sys_sel is placed at foldback expander node 313 (MC 13)
 A2 is placed at pin 5 (MC 14)
-cf_ready_meta is placed at feedback node 614 (MC 14)
-exp0_sel is placed at foldback expander node 314 (MC 14)
-cf0_sel is placed at feedback node 615 (MC 15)
-cf1_sel is placed at foldback expander node 315 (MC 15)
+cf_ready_sync is placed at feedback node 614 (MC 14)
+exp1_sel is placed at foldback expander node 314 (MC 14)
+cf_ready_meta is placed at feedback node 615 (MC 15)
+exp0_sel is placed at foldback expander node 315 (MC 15)
 A1 is placed at pin 4 (MC 16)
-ready is placed at feedback node 616 (MC 16)
+cf0_sel is placed at feedback node 616 (MC 16)
+cf1_sel is placed at foldback expander node 316 (MC 16)
 A19 is placed at pin 22 (MC 17)
 A18 is placed at pin 21 (MC 19)
 A17 is placed at pin 20 (MC 21)
 A16 is placed at pin 18 (MC 24)
 A15 is placed at pin 17 (MC 25)
-uart_sel is placed at foldback expander node 326 (MC 26)
+fast_sel is placed at foldback expander node 325 (MC 25)
+exp_sel is placed at foldback expander node 326 (MC 26)
 A14 is placed at pin 16 (MC 27)
-vid_sel is placed at foldback expander node 327 (MC 27)
-slow_delay is placed at feedback node 628 (MC 28)
+cf_sel is placed at foldback expander node 327 (MC 27)
 FB_2_sys_sel is placed at foldback expander node 328 (MC 28)
 A13 is placed at pin 15 (MC 29)
-uart_delay is placed at feedback node 629 (MC 29)
 FB_2_exp1_sel is placed at foldback expander node 329 (MC 29)
-fail is placed at feedback node 630 (MC 30)
 FB_2_exp0_sel is placed at foldback expander node 330 (MC 30)
-fast_delay is placed at feedback node 631 (MC 31)
 FB_2_cf1_sel is placed at foldback expander node 331 (MC 31)
 TDI is placed at pin 14 (MC 32)
-XXL_228 is placed at feedback node 632 (MC 32)
-uart_req_sync is placed at feedback node 633 (MC 33)
-uart_req_meta is placed at feedback node 634 (MC 34)
+ready is placed at feedback node 632 (MC 32)
+inc is placed at feedback node 633 (MC 33)
+slow_delay is placed at feedback node 634 (MC 34)
 FC2 is placed at pin 31 (MC 35)
-uart_ack_meta is placed at feedback node 635 (MC 35)
-uart_ack_sync is placed at feedback node 636 (MC 36)
+fast_delay is placed at feedback node 635 (MC 35)
+uart_delay is placed at feedback node 636 (MC 36)
 FC1 is placed at pin 30 (MC 37)
-exp_ready_sync is placed at feedback node 637 (MC 37)
+uart_req_sync is placed at feedback node 637 (MC 37)
 FC0 is placed at pin 29 (MC 38)
-inc is placed at feedback node 638 (MC 38)
-maxed is placed at foldback expander node 338 (MC 38)
-strobe_on is placed at feedback node 639 (MC 39)
+uart_req_meta is placed at feedback node 638 (MC 38)
+uart_ack_sync is placed at feedback node 639 (MC 39)
 A23 is placed at pin 28 (MC 40)
-exp1_req_meta is placed at feedback node 640 (MC 40)
-exp0_req_sync is placed at feedback node 641 (MC 41)
-exp0_req_meta is placed at feedback node 642 (MC 42)
+uart_ack_meta is placed at feedback node 640 (MC 40)
+exp_ready_sync is placed at feedback node 641 (MC 41)
+exp_ready_meta is placed at feedback node 642 (MC 42)
 A22 is placed at pin 27 (MC 43)
-cf_req_sync is placed at feedback node 643 (MC 43)
-FB_3_Com_Ctrl_223 is placed at foldback expander node 343 (MC 43)
-exp1_req_sync is placed at feedback node 644 (MC 44)
+exp1_req_sync is placed at feedback node 643 (MC 43)
+exp1_req_meta is placed at feedback node 644 (MC 44)
 A21 is placed at pin 25 (MC 45)
-exp_ready_meta is placed at feedback node 645 (MC 45)
+exp0_req_sync is placed at feedback node 645 (MC 45)
 A20 is placed at pin 24 (MC 46)
-XXL_224 is placed at feedback node 646 (MC 46)
+exp0_req_meta is placed at feedback node 646 (MC 46)
+cf_req_sync is placed at feedback node 647 (MC 47)
+FB_3_FB_247 is placed at foldback expander node 347 (MC 47)
 TMS is placed at pin 23 (MC 48)
-cnt7 is placed at feedback node 648 (MC 48)
+select_on is placed at feedback node 648 (MC 48)
+maxed is placed at foldback expander node 348 (MC 48)
 IPL0_N is placed at pin 41 (MC 49)
-cnt2.AR is placed at feedback node 650 (MC 50)
 VPA_N is placed at pin 40 (MC 51)
-strobe_on.AR is placed at feedback node 652 (MC 52)
 BERR_N is placed at pin 39 (MC 53)
-select_on.AR is placed at feedback node 654 (MC 54)
-cnt7.AR is placed at feedback node 655 (MC 55)
 DTACK_N is placed at pin 37 (MC 56)
 D0 is placed at pin 36 (MC 57)
-DEBUG1.AR is placed at feedback node 657 (MC 57)
-cnt5.AR is placed at feedback node 658 (MC 58)
+normal_beat is placed at feedback node 658 (MC 58)
 RW_RD is placed at pin 35 (MC 59)
-cnt4.AR is placed at feedback node 659 (MC 59)
-cnt6.AR is placed at feedback node 660 (MC 60)
+cnt0 is placed at feedback node 659 (MC 59)
+cnt2 is placed at feedback node 660 (MC 60)
 LDS_N is placed at pin 34 (MC 61)
-cnt3.AR is placed at feedback node 661 (MC 61)
-SPARE0.AR is placed at feedback node 662 (MC 62)
-cnt0.AR is placed at feedback node 663 (MC 63)
+cnt1 is placed at feedback node 661 (MC 61)
+cnt3 is placed at feedback node 662 (MC 62)
+cnt4 is placed at feedback node 663 (MC 63)
 UDS_N is placed at pin 33 (MC 64)
-cnt1.AR is placed at feedback node 664 (MC 64)
+beat is placed at feedback node 664 (MC 64)
 IPL1_N is placed at pin 44 (MC 65)
-ram_sel is placed at feedback node 666 (MC 66)
 IPL2_N is placed at pin 45 (MC 67)
-rom_sel is placed at feedback node 668 (MC 68)
 ROML_CS_N is placed at pin 46 (MC 69)
-cnt6 is placed at feedback node 670 (MC 70)
-normal_beat is placed at feedback node 671 (MC 71)
 ROMH_CS_N is placed at pin 48 (MC 72)
 ROM_OE_N is placed at pin 49 (MC 73)
-XXL_225 is placed at feedback node 674 (MC 74)
+io_base is placed at feedback node 674 (MC 74)
 RAML_CS_N is placed at pin 50 (MC 75)
-XXL_227 is placed at feedback node 676 (MC 76)
+ram_sel is placed at feedback node 676 (MC 76)
 RAMH_CS_N is placed at pin 51 (MC 77)
-XXL_226 is placed at feedback node 678 (MC 78)
-select_on is placed at feedback node 679 (MC 79)
+rom_sel is placed at feedback node 678 (MC 78)
+strobe_on is placed at feedback node 679 (MC 79)
 RAM_OE_N is placed at pin 52 (MC 80)
 RAM_WE_N is placed at pin 54 (MC 83)
-cnt0 is placed at feedback node 684 (MC 84)
 UART_CS_N is placed at pin 55 (MC 85)
 UART_DTACK_N is placed at pin 56 (MC 86)
-cnt1 is placed at feedback node 686 (MC 86)
 UART_IRQ_N is placed at pin 57 (MC 88)
-cnt4 is placed at feedback node 688 (MC 88)
-cnt3 is placed at feedback node 690 (MC 90)
+cnt5 is placed at feedback node 688 (MC 88)
 CF_CS0_N is placed at pin 58 (MC 91)
 CF_CS1_N is placed at pin 60 (MC 93)
 CF_RD_N is placed at pin 61 (MC 94)
-FB_6_cf_sel is placed at foldback expander node 394 (MC 94)
-cnt5 is placed at feedback node 695 (MC 95)
-FB_6_cf1_sel is placed at foldback expander node 395 (MC 95)
+cnt7 is placed at feedback node 695 (MC 95)
+FB_6_cf_sel is placed at foldback expander node 395 (MC 95)
 TCK is placed at pin 62 (MC 96)
-cnt2 is placed at feedback node 696 (MC 96)
+cnt6 is placed at feedback node 696 (MC 96)
+FB_6_cf1_sel is placed at foldback expander node 396 (MC 96)
 CF_WR_N is placed at pin 63 (MC 97)
 CF_IORDY is placed at pin 64 (MC 99)
 CF_IRQ is placed at pin 65 (MC 101)
@@ -225,17 +195,18 @@ FB_7_cf_sel is placed at foldback expander node 409 (MC 109)
 FB_7_exp1_sel is placed at foldback expander node 410 (MC 110)
 FB_7_exp0_sel is placed at foldback expander node 411 (MC 111)
 TDO is placed at pin 71 (MC 112)
+fail is placed at feedback node 712 (MC 112)
 FB_7_cf1_sel is placed at foldback expander node 412 (MC 112)
 EXP_CS1_N is placed at pin 73 (MC 115)
 EXP_IRQ0_N is placed at pin 74 (MC 117)
 EXP_IRQ1_N is placed at pin 75 (MC 118)
 EXP_WAIT_N is placed at pin 76 (MC 120)
-slow_sel is placed at foldback expander node 422 (MC 122)
 DEBUG0 is placed at pin 77 (MC 123)
-FB_8_vid_sel is placed at foldback expander node 423 (MC 123)
-FB_8_exp1_sel is placed at foldback expander node 424 (MC 124)
+slow_sel is placed at foldback expander node 424 (MC 124)
 DEBUG1 is placed at pin 79 (MC 125)
+FB_8_vid_sel is placed at foldback expander node 425 (MC 125)
 SPARE0 is placed at pin 80 (MC 126)
+FB_8_exp1_sel is placed at foldback expander node 426 (MC 126)
 FB_8_exp0_sel is placed at foldback expander node 427 (MC 127)
 SPARE1 is placed at pin 81 (MC 128)
 FB_8_cf1_sel is placed at foldback expander node 428 (MC 128)
@@ -298,416 +269,348 @@ NC = Unused I/O pins which must be unconnected on the board
 
 Universal-Interconnect-Multiplexer assignments
 ------------------------------------------------
-FanIn assignment for block A [40]
+FanIn assignment for block A [25]
 {
-A3,A14,A5,A1,A4,A12,A16,A22,A18,A21,A15,A7,A20,A23,A2,A6,A17,A13,A19,
+A14,A5,A1,A3,A12,A4,A7,A15,A2,A13,A6,
 CF_IORDY,CF_IRQ,
-FC1,FC2,FC0,
+FC2,
 LDS_N,
 RW_RD,RESET_N,
 SYS_INIT,
 UDS_N,
-cf_ready_sync,cf0_sel,cf_ready_meta,
-exp_ready_sync,
-fast_delay,
-normal_beat,
+VPA_N,
+cf_ready_meta,cf0_sel,
+io_base,
 ram_sel,rom_sel,
-slow_delay,
-uart_ack_sync,uart_delay,
 }
 Multiplexer assignment for block A
-A3			(MC17	P)   : MUX 0		Ref (A13p)
-FC1			(MC28	P)   : MUX 1		Ref (C37p)
-A14			(MC25	P)   : MUX 2		Ref (B27p)
-A5			(MC15	P)   : MUX 3		Ref (A8p)
-A1			(MC19	P)   : MUX 4		Ref (A16p)
-CF_IORDY		(MC37	P)   : MUX 5		Ref (G99p)
-A4			(MC16	P)   : MUX 6		Ref (A11p)
-A12			(MC12	P)   : MUX 7		Ref (A3p)
-ram_sel			(MC9	FB)  : MUX 8		Ref (E66fb)
-A16			(MC23	P)   : MUX 9		Ref (B24p)
-A22			(MC31	P)   : MUX 10		Ref (C43p)
-A18			(MC21	P)   : MUX 11		Ref (B19p)
-cf_ready_sync		(MC1	FB)  : MUX 12		Ref (A6fb)
-slow_delay		(MC4	FB)  : MUX 13		Ref (B28fb)
-A21			(MC32	P)   : MUX 14		Ref (C45p)
-FC2			(MC27	P)   : MUX 15		Ref (C35p)
-A15			(MC24	P)   : MUX 16		Ref (B25p)
-FC0			(MC29	P)   : MUX 17		Ref (C38p)
-uart_ack_sync		(MC7	FB)  : MUX 18		Ref (C36fb)
-A7			(MC13	P)   : MUX 19		Ref (A5p)
-A20			(MC33	P)   : MUX 20		Ref (C46p)
-A23			(MC30	P)   : MUX 21		Ref (C40p)
-A2			(MC18	P)   : MUX 22		Ref (A14p)
-CF_IRQ			(MC38	P)   : MUX 23		Ref (G101p)
-rom_sel			(MC10	FB)  : MUX 24		Ref (E68fb)
-cf0_sel			(MC3	FB)  : MUX 25		Ref (A15fb)
-RW_RD			(MC34	P)   : MUX 26		Ref (D59p)
-A6			(MC14	P)   : MUX 27		Ref (A6p)
-normal_beat		(MC11	FB)  : MUX 28		Ref (E71fb)
-cf_ready_meta		(MC2	FB)  : MUX 29		Ref (A14fb)
-exp_ready_sync		(MC8	FB)  : MUX 30		Ref (C37fb)
-A17			(MC22	P)   : MUX 31		Ref (B21p)
-A13			(MC26	P)   : MUX 32		Ref (B29p)
-A19			(MC20	P)   : MUX 33		Ref (B17p)
-SYS_INIT		(MC39	FB)  : MUX 34		Ref (GCLR)
-uart_delay		(MC5	FB)  : MUX 35		Ref (B29fb)
-LDS_N			(MC35	P)   : MUX 36		Ref (D61p)
-RESET_N			(MC40	FB)  : MUX 37		Ref (OE1)
-UDS_N			(MC36	P)   : MUX 38		Ref (D64p)
-fast_delay		(MC6	FB)  : MUX 39		Ref (B31fb)
+A14			(MC16	P)   : MUX 0		Ref (B27p)
+CF_IORDY		(MC22	P)   : MUX 1		Ref (G99p)
+A5			(MC10	P)   : MUX 3		Ref (A8p)
+A1			(MC14	P)   : MUX 4		Ref (A16p)
+cf_ready_meta		(MC1	FB)  : MUX 5		Ref (A15fb)
+A3			(MC12	P)   : MUX 6		Ref (A13p)
+A12			(MC7	P)   : MUX 7		Ref (A3p)
+LDS_N			(MC20	P)   : MUX 8		Ref (D61p)
+A4			(MC11	P)   : MUX 10		Ref (A11p)
+UDS_N			(MC21	P)   : MUX 12		Ref (D64p)
+A7			(MC8	P)   : MUX 13		Ref (A5p)
+A15			(MC15	P)   : MUX 14		Ref (B25p)
+FC2			(MC18	P)   : MUX 15		Ref (C35p)
+cf0_sel			(MC2	FB)  : MUX 21		Ref (A16fb)
+A2			(MC13	P)   : MUX 22		Ref (A14p)
+CF_IRQ			(MC23	P)   : MUX 23		Ref (G101p)
+SYS_INIT		(MC24	FB)  : MUX 24		Ref (GCLR)
+ram_sel			(MC5	FB)  : MUX 25		Ref (E76fb)
+RW_RD			(MC19	P)   : MUX 26		Ref (D59p)
+VPA_N			(MC3	P)   : MUX 27		Ref (D51p)
+rom_sel			(MC6	FB)  : MUX 31		Ref (E78fb)
+A13			(MC17	P)   : MUX 32		Ref (B29p)
+A6			(MC9	P)   : MUX 33		Ref (A6p)
+RESET_N			(MC25	FB)  : MUX 37		Ref (OE1)
+io_base			(MC4	FB)  : MUX 39		Ref (E74fb)
 
-FanIn assignment for block B [40]
+FanIn assignment for block B [25]
 {
-A16,A1,A3,A5,A4,A19,A21,A6,A12,A22,A7,A20,A2,A14,A18,A23,A15,A17,A13,
-FC1,FC2,FC0,
+A3,A5,A1,A4,A7,A13,A2,A14,A6,A12,A15,
+FC2,
 LDS_N,
 RW_RD,
 UDS_N,
-VPA_N,
-cnt4,cnt5,cnt0,cnt7,cf0_sel,cnt1,cnt2,cnt6,cnt3,
+cf_ready_sync,cf0_sel,
+exp_ready_sync,
 fast_delay,
-normal_beat,
-rom_sel,ram_sel,ready,
+io_base,
+rom_sel,ram_sel,
+slow_delay,
+uart_ack_sync,uart_delay,
 }
 Multiplexer assignment for block B
-cnt4			(MC12	FB)  : MUX 0		Ref (F88fb)
-FC1			(MC32	P)   : MUX 1		Ref (C37p)
-rom_sel			(MC7	FB)  : MUX 2		Ref (E68fb)
-A16			(MC27	P)   : MUX 3		Ref (B24p)
-A1			(MC23	P)   : MUX 4		Ref (A16p)
-cnt5			(MC14	FB)  : MUX 5		Ref (F95fb)
-A3			(MC21	P)   : MUX 6		Ref (A13p)
-A5			(MC19	P)   : MUX 7		Ref (A8p)
-ram_sel			(MC6	FB)  : MUX 8		Ref (E66fb)
-VPA_N			(MC5	P)   : MUX 9		Ref (D51p)
-A4			(MC20	P)   : MUX 10		Ref (A11p)
-ready			(MC2	FB)  : MUX 11		Ref (A16fb)
-RW_RD			(MC38	P)   : MUX 12		Ref (D59p)
-A19			(MC24	P)   : MUX 13		Ref (B17p)
-A21			(MC36	P)   : MUX 14		Ref (C45p)
-A6			(MC18	P)   : MUX 15		Ref (A6p)
-cnt0			(MC10	FB)  : MUX 16		Ref (F84fb)
-A12			(MC16	P)   : MUX 17		Ref (A3p)
-A22			(MC35	P)   : MUX 18		Ref (C43p)
-A7			(MC17	P)   : MUX 19		Ref (A5p)
-A20			(MC37	P)   : MUX 20		Ref (C46p)
-cnt7			(MC4	FB)  : MUX 21		Ref (C48fb)
-A2			(MC22	P)   : MUX 22		Ref (A14p)
-FC2			(MC31	P)   : MUX 23		Ref (C35p)
-A14			(MC29	P)   : MUX 24		Ref (B27p)
-cf0_sel			(MC1	FB)  : MUX 25		Ref (A15fb)
-cnt1			(MC11	FB)  : MUX 26		Ref (F86fb)
-A18			(MC25	P)   : MUX 27		Ref (B19p)
-normal_beat		(MC9	FB)  : MUX 28		Ref (E71fb)
-A23			(MC34	P)   : MUX 29		Ref (C40p)
-A15			(MC28	P)   : MUX 30		Ref (B25p)
-A17			(MC26	P)   : MUX 31		Ref (B21p)
-A13			(MC30	P)   : MUX 32		Ref (B29p)
-cnt2			(MC15	FB)  : MUX 33		Ref (F96fb)
-cnt6			(MC8	FB)  : MUX 34		Ref (E70fb)
-FC0			(MC33	P)   : MUX 35		Ref (C38p)
-LDS_N			(MC39	P)   : MUX 36		Ref (D61p)
-cnt3			(MC13	FB)  : MUX 37		Ref (F90fb)
-UDS_N			(MC40	P)   : MUX 38		Ref (D64p)
-fast_delay		(MC3	FB)  : MUX 39		Ref (B31fb)
+A3			(MC16	P)   : MUX 0		Ref (A13p)
+exp_ready_sync		(MC7	FB)  : MUX 1		Ref (C41fb)
+fast_delay		(MC4	FB)  : MUX 2		Ref (C35fb)
+A5			(MC14	P)   : MUX 3		Ref (A8p)
+A1			(MC18	P)   : MUX 4		Ref (A16p)
+rom_sel			(MC10	FB)  : MUX 5		Ref (E78fb)
+A4			(MC15	P)   : MUX 6		Ref (A11p)
+FC2			(MC22	P)   : MUX 9		Ref (C35p)
+uart_ack_sync		(MC6	FB)  : MUX 10		Ref (C39fb)
+cf_ready_sync		(MC1	FB)  : MUX 11		Ref (A14fb)
+RW_RD			(MC23	P)   : MUX 12		Ref (D59p)
+A7			(MC12	P)   : MUX 13		Ref (A5p)
+A13			(MC21	P)   : MUX 16		Ref (B29p)
+uart_delay		(MC5	FB)  : MUX 18		Ref (C36fb)
+cf0_sel			(MC2	FB)  : MUX 19		Ref (A16fb)
+A2			(MC17	P)   : MUX 22		Ref (A14p)
+A14			(MC20	P)   : MUX 24		Ref (B27p)
+ram_sel			(MC9	FB)  : MUX 25		Ref (E76fb)
+A6			(MC13	P)   : MUX 27		Ref (A6p)
+slow_delay		(MC3	FB)  : MUX 28		Ref (C34fb)
+A12			(MC11	P)   : MUX 29		Ref (A3p)
+A15			(MC19	P)   : MUX 30		Ref (B25p)
+LDS_N			(MC24	P)   : MUX 36		Ref (D61p)
+UDS_N			(MC25	P)   : MUX 38		Ref (D64p)
+io_base			(MC8	FB)  : MUX 39		Ref (E74fb)
 
-FanIn assignment for block C [36]
+FanIn assignment for block C [26]
 {
-AS_N,
 DEBUG1,
-EXP_IRQ1_N,EXP_WAIT_N,EXP_IRQ0_N,
-FC1,FC2,FC0,
-LDS_N,
+EXP_WAIT_N,EXP_IRQ1_N,EXP_IRQ0_N,
 RESET_N,
 SYS_INIT,SPARE0,
-UART_IRQ_N,UART_DTACK_N,UDS_N,
+UART_DTACK_N,UART_IRQ_N,
 VPA_N,
-cnt4,cnt0,cnt2,cnt1,cf_req_meta,cnt7.AR,cnt5,cnt7.AR,cnt3,cnt6,cnt7,
-exp1_req_meta,exp0_req_meta,exp_ready_meta,
-fast_delay,
-inc,
-select_on,strobe_on,
-uart_ack_meta,uart_req_meta,
+beat,
+cnt5,cnt1,cnt4,cnt3,cnt0,cnt7,cnt2,cnt6,cf_req_meta,
+exp_ready_meta,exp1_req_meta,exp0_req_meta,
+select_on,
+uart_req_meta,uart_ack_meta,
 }
 Multiplexer assignment for block C
-cnt4			(MC18	FB)  : MUX 0		Ref (F88fb)
-FC1			(MC25	P)   : MUX 1		Ref (C37p)
-uart_ack_meta		(MC4	FB)  : MUX 2		Ref (C35fb)
-fast_delay		(MC2	FB)  : MUX 3		Ref (B31fb)
-cnt0			(MC16	FB)  : MUX 4		Ref (F84fb)
-select_on		(MC15	FB)  : MUX 5		Ref (E79fb)
-exp1_req_meta		(MC7	FB)  : MUX 6		Ref (C40fb)
-cnt2			(MC21	FB)  : MUX 7		Ref (F96fb)
-DEBUG1			(MC22	P)   : MUX 8		Ref (H125p)
-VPA_N			(MC11	P)   : MUX 9		Ref (D51p)
-strobe_on		(MC6	FB)  : MUX 10		Ref (C39fb)
-exp0_req_meta		(MC8	FB)  : MUX 11		Ref (C42fb)
-cnt1			(MC17	FB)  : MUX 12		Ref (F86fb)
-cf_req_meta		(MC1	FB)  : MUX 13		Ref (A13fb)
-SYS_INIT		(MC35	FB)  : MUX 14		Ref (GCLR)
-FC2			(MC24	P)   : MUX 15		Ref (C35p)
-SPARE0			(MC23	P)   : MUX 16		Ref (H126p)
-FC0			(MC26	P)   : MUX 17		Ref (C38p)
-strobe_on.AR		(MC12	FB)  : MUX 18		Ref (D52fb)
-LDS_N			(MC27	P)   : MUX 20		Ref (D61p)
-UART_IRQ_N		(MC30	P)   : MUX 21		Ref (F88p)
-AS_N			(MC34	FB)  : MUX 22		Ref (OE2)
-cnt5			(MC20	FB)  : MUX 23		Ref (F95fb)
-inc			(MC5	FB)  : MUX 24		Ref (C38fb)
-EXP_IRQ1_N		(MC32	P)   : MUX 25		Ref (H118p)
-EXP_WAIT_N		(MC33	P)   : MUX 27		Ref (H120p)
-uart_req_meta		(MC3	FB)  : MUX 28		Ref (C34fb)
-UART_DTACK_N		(MC29	P)   : MUX 29		Ref (F86p)
-EXP_IRQ0_N		(MC31	P)   : MUX 31		Ref (H117p)
-cnt7.AR			(MC13	FB)  : MUX 32		Ref (D55fb)
-cnt3			(MC19	FB)  : MUX 33		Ref (F90fb)
-exp_ready_meta		(MC9	FB)  : MUX 35		Ref (C45fb)
-cnt6			(MC14	FB)  : MUX 36		Ref (E70fb)
-RESET_N			(MC36	FB)  : MUX 37		Ref (OE1)
-UDS_N			(MC28	P)   : MUX 38		Ref (D64p)
-cnt7			(MC10	FB)  : MUX 39		Ref (C48fb)
+cnt5			(MC15	FB)  : MUX 0		Ref (F88fb)
+EXP_WAIT_N		(MC24	P)   : MUX 1		Ref (H120p)
+SYS_INIT		(MC25	FB)  : MUX 2		Ref (GCLR)
+cnt1			(MC11	FB)  : MUX 3		Ref (D61fb)
+DEBUG1			(MC18	P)   : MUX 4		Ref (H125p)
+cnt4			(MC13	FB)  : MUX 5		Ref (D63fb)
+SPARE0			(MC19	P)   : MUX 6		Ref (H126p)
+beat			(MC14	FB)  : MUX 7		Ref (D64fb)
+VPA_N			(MC8	P)   : MUX 9		Ref (D51p)
+UART_DTACK_N		(MC20	P)   : MUX 11		Ref (F86p)
+uart_req_meta		(MC2	FB)  : MUX 12		Ref (C38fb)
+cnt3			(MC12	FB)  : MUX 13		Ref (D62fb)
+exp_ready_meta		(MC4	FB)  : MUX 15		Ref (C42fb)
+UART_IRQ_N		(MC21	P)   : MUX 17		Ref (F88p)
+exp1_req_meta		(MC5	FB)  : MUX 19		Ref (C44fb)
+cnt0			(MC9	FB)  : MUX 21		Ref (D59fb)
+cnt7			(MC16	FB)  : MUX 23		Ref (F95fb)
+cnt2			(MC10	FB)  : MUX 25		Ref (D60fb)
+select_on		(MC7	FB)  : MUX 27		Ref (C48fb)
+EXP_IRQ1_N		(MC23	P)   : MUX 29		Ref (H118p)
+EXP_IRQ0_N		(MC22	P)   : MUX 31		Ref (H117p)
+cnt6			(MC17	FB)  : MUX 33		Ref (F96fb)
+RESET_N			(MC26	FB)  : MUX 35		Ref (OE1)
+cf_req_meta		(MC1	FB)  : MUX 37		Ref (A13fb)
+uart_ack_meta		(MC3	FB)  : MUX 38		Ref (C40fb)
+exp0_req_meta		(MC6	FB)  : MUX 39		Ref (C46fb)
 
-FanIn assignment for block D [19]
+FanIn assignment for block D [26]
 {
 A3,A2,A1,AS_N,
 DEBUG1,
-FC0,FC2,FC1,
+FC1,FC0,FC2,
 LDS_N,
 RW_RD,RESET_N,
 SYS_INIT,SPARE0,
 UDS_N,
 VPA_N,
-cf_req_sync,
+beat,
+cnt1,cnt3,cnt2,cf_req_sync,cnt4,cnt0,
 exp0_req_sync,exp1_req_sync,
+inc,
 uart_req_sync,
 }
 Multiplexer assignment for block D
-A3			(MC8	P)   : MUX 0		Ref (A13p)
-exp0_req_sync		(MC2	FB)  : MUX 1		Ref (C41fb)
-DEBUG1			(MC6	P)   : MUX 4		Ref (H125p)
-exp1_req_sync		(MC4	FB)  : MUX 5		Ref (C44fb)
-UDS_N			(MC16	P)   : MUX 6		Ref (D64p)
-FC0			(MC13	P)   : MUX 7		Ref (C38p)
-A2			(MC9	P)   : MUX 8		Ref (A14p)
-A1			(MC10	P)   : MUX 10		Ref (A16p)
-VPA_N			(MC5	P)   : MUX 13		Ref (D51p)
-SYS_INIT		(MC18	FB)  : MUX 14		Ref (GCLR)
-FC2			(MC11	P)   : MUX 15		Ref (C35p)
-RW_RD			(MC14	P)   : MUX 16		Ref (D59p)
-cf_req_sync		(MC3	FB)  : MUX 17		Ref (C43fb)
-FC1			(MC12	P)   : MUX 19		Ref (C37p)
-LDS_N			(MC15	P)   : MUX 20		Ref (D61p)
-RESET_N			(MC19	FB)  : MUX 25		Ref (OE1)
-SPARE0			(MC7	P)   : MUX 28		Ref (H126p)
-uart_req_sync		(MC1	FB)  : MUX 32		Ref (C33fb)
-AS_N			(MC17	FB)  : MUX 38		Ref (OE2)
+A3			(MC15	P)   : MUX 0		Ref (A13p)
+FC1			(MC19	P)   : MUX 1		Ref (C37p)
+DEBUG1			(MC13	P)   : MUX 4		Ref (H125p)
+UDS_N			(MC23	P)   : MUX 6		Ref (D64p)
+FC0			(MC20	P)   : MUX 7		Ref (C38p)
+A2			(MC16	P)   : MUX 8		Ref (A14p)
+VPA_N			(MC6	P)   : MUX 9		Ref (D51p)
+A1			(MC17	P)   : MUX 10		Ref (A16p)
+cnt1			(MC9	FB)  : MUX 11		Ref (D61fb)
+cnt3			(MC10	FB)  : MUX 13		Ref (D62fb)
+SYS_INIT		(MC25	FB)  : MUX 14		Ref (GCLR)
+FC2			(MC18	P)   : MUX 15		Ref (C35p)
+RW_RD			(MC21	P)   : MUX 16		Ref (D59p)
+exp0_req_sync		(MC4	FB)  : MUX 17		Ref (C45fb)
+LDS_N			(MC22	P)   : MUX 20		Ref (D61p)
+beat			(MC12	FB)  : MUX 23		Ref (D64fb)
+RESET_N			(MC26	FB)  : MUX 25		Ref (OE1)
+cnt2			(MC8	FB)  : MUX 27		Ref (D60fb)
+SPARE0			(MC14	P)   : MUX 28		Ref (H126p)
+cf_req_sync		(MC5	FB)  : MUX 29		Ref (C47fb)
+exp1_req_sync		(MC3	FB)  : MUX 31		Ref (C43fb)
+inc			(MC1	FB)  : MUX 32		Ref (C33fb)
+cnt4			(MC11	FB)  : MUX 35		Ref (D63fb)
+uart_req_sync		(MC2	FB)  : MUX 36		Ref (C37fb)
+cnt0			(MC7	FB)  : MUX 37		Ref (D59fb)
+AS_N			(MC24	FB)  : MUX 38		Ref (OE2)
 
-FanIn assignment for block E [33]
+FanIn assignment for block E [26]
 {
-A22,A20,A21,A23,AS_N,
-DEBUG0,DEBUG1,
+A20,A16,A22,A19,A23,A18,A17,A21,
+DEBUG1,DEBUG0,
 FC1,FC0,
 LDS_N,
 RESET_N,RW_RD,
 SYS_INIT,
 UDS_N,
-XXL_228,XXL_224,
-cnt4,cnt6.AR,cnt0,cnt6.AR,cnt5,cnt1,cf_req_sync,cnt2,cnt6,cnt3,
+beat,
+cf_req_sync,
 exp1_req_sync,
-inc,
+fast_delay,
 normal_beat,
-ram_sel,rom_sel,
-select_on,
+rom_sel,ram_sel,
+strobe_on,
 uart_req_sync,
 }
 Multiplexer assignment for block E
-cnt4			(MC16	FB)  : MUX 0		Ref (F88fb)
-FC1			(MC22	P)   : MUX 1		Ref (C37p)
-select_on.AR		(MC7	FB)  : MUX 2		Ref (D54fb)
-RESET_N			(MC33	FB)  : MUX 3		Ref (OE1)
-cnt0			(MC14	FB)  : MUX 4		Ref (F84fb)
-uart_req_sync		(MC2	FB)  : MUX 6		Ref (C33fb)
-FC0			(MC23	P)   : MUX 7		Ref (C38p)
-DEBUG0			(MC20	P)   : MUX 8		Ref (H123p)
-cnt6.AR			(MC8	FB)  : MUX 9		Ref (D60fb)
-A22			(MC25	P)   : MUX 10		Ref (C43p)
-XXL_228			(MC1	FB)  : MUX 11		Ref (B32fb)
-A20			(MC27	P)   : MUX 12		Ref (C46p)
-XXL_224			(MC6	FB)  : MUX 13		Ref (C46fb)
-ram_sel			(MC9	FB)  : MUX 14		Ref (E66fb)
-RW_RD			(MC28	P)   : MUX 16		Ref (D59p)
-select_on		(MC13	FB)  : MUX 17		Ref (E79fb)
-A21			(MC26	P)   : MUX 18		Ref (C45p)
-LDS_N			(MC29	P)   : MUX 20		Ref (D61p)
-A23			(MC24	P)   : MUX 21		Ref (C40p)
-DEBUG1			(MC21	P)   : MUX 22		Ref (H125p)
-cnt5			(MC18	FB)  : MUX 23		Ref (F95fb)
-inc			(MC3	FB)  : MUX 24		Ref (C38fb)
-cnt1			(MC15	FB)  : MUX 26		Ref (F86fb)
-cf_req_sync		(MC4	FB)  : MUX 27		Ref (C43fb)
-normal_beat		(MC12	FB)  : MUX 28		Ref (E71fb)
-exp1_req_sync		(MC5	FB)  : MUX 29		Ref (C44fb)
-UDS_N			(MC30	P)   : MUX 30		Ref (D64p)
-rom_sel			(MC10	FB)  : MUX 32		Ref (E68fb)
-cnt2			(MC19	FB)  : MUX 33		Ref (F96fb)
-cnt6			(MC11	FB)  : MUX 34		Ref (E70fb)
-cnt3			(MC17	FB)  : MUX 35		Ref (F90fb)
-SYS_INIT		(MC32	FB)  : MUX 36		Ref (GCLR)
-AS_N			(MC31	FB)  : MUX 38		Ref (OE2)
+A20			(MC21	P)   : MUX 0		Ref (C46p)
+FC1			(MC16	P)   : MUX 1		Ref (C37p)
+SYS_INIT		(MC25	FB)  : MUX 2		Ref (GCLR)
+rom_sel			(MC8	FB)  : MUX 5		Ref (E78fb)
+UDS_N			(MC24	P)   : MUX 6		Ref (D64p)
+DEBUG1			(MC11	P)   : MUX 8		Ref (H125p)
+A16			(MC15	P)   : MUX 9		Ref (B24p)
+A22			(MC19	P)   : MUX 10		Ref (C43p)
+ram_sel			(MC7	FB)  : MUX 11		Ref (E76fb)
+fast_delay		(MC1	FB)  : MUX 12		Ref (C35fb)
+A19			(MC12	P)   : MUX 13		Ref (B17p)
+RESET_N			(MC26	FB)  : MUX 15		Ref (OE1)
+uart_req_sync		(MC2	FB)  : MUX 16		Ref (C37fb)
+exp1_req_sync		(MC3	FB)  : MUX 17		Ref (C43fb)
+strobe_on		(MC9	FB)  : MUX 19		Ref (E79fb)
+LDS_N			(MC23	P)   : MUX 20		Ref (D61p)
+A23			(MC18	P)   : MUX 21		Ref (C40p)
+RW_RD			(MC22	P)   : MUX 26		Ref (D59p)
+A18			(MC13	P)   : MUX 27		Ref (B19p)
+beat			(MC6	FB)  : MUX 29		Ref (D64fb)
+A17			(MC14	P)   : MUX 31		Ref (B21p)
+DEBUG0			(MC10	P)   : MUX 32		Ref (H123p)
+cf_req_sync		(MC4	FB)  : MUX 33		Ref (C47fb)
+A21			(MC20	P)   : MUX 34		Ref (C45p)
+FC0			(MC17	P)   : MUX 35		Ref (C38p)
+normal_beat		(MC5	FB)  : MUX 39		Ref (D58fb)
 
-FanIn assignment for block F [40]
+FanIn assignment for block F [25]
 {
-A14,A3,A12,A2,A22,A17,A20,A19,A23,A16,A18,A15,A13,A21,
+A15,A2,A14,A3,A12,A13,
 DEBUG1,
-FC1,FC0,
 LDS_N,
 RW_RD,
 UDS_N,
-XXL_227,XXL_226,XXL_225,
-cnt4,cnt4.AR,cnt4.AR,cf0_sel,cnt4.AR,cnt2,cnt0,cnt1,cnt4.AR,cnt4.AR,cnt4.AR,cnt5,
-inc,
-normal_beat,
+beat,
+cnt5,cf0_sel,cnt1,cnt3,cnt4,cnt0,cnt6,cnt2,cnt7,
+inc,io_base,
 ram_sel,
 select_on,strobe_on,
 }
 Multiplexer assignment for block F
-cnt4			(MC18	FB)  : MUX 0		Ref (F88fb)
-cnt5.AR			(MC5	FB)  : MUX 1		Ref (D58fb)
-A14			(MC30	P)   : MUX 2		Ref (B27p)
-FC1			(MC32	P)   : MUX 3		Ref (C37p)
-cnt2.AR			(MC4	FB)  : MUX 4		Ref (D50fb)
-cf0_sel			(MC1	FB)  : MUX 5		Ref (A15fb)
-A3			(MC23	P)   : MUX 6		Ref (A13p)
-A12			(MC22	P)   : MUX 7		Ref (A3p)
-A2			(MC24	P)   : MUX 8		Ref (A14p)
-cnt0.AR			(MC8	FB)  : MUX 9		Ref (D63fb)
-A22			(MC35	P)   : MUX 10		Ref (C43p)
-A17			(MC27	P)   : MUX 11		Ref (B21p)
-A20			(MC37	P)   : MUX 12		Ref (C46p)
-A19			(MC25	P)   : MUX 13		Ref (B17p)
-ram_sel			(MC10	FB)  : MUX 14		Ref (E66fb)
-cnt2			(MC20	FB)  : MUX 15		Ref (F96fb)
-RW_RD			(MC38	P)   : MUX 16		Ref (D59p)
-FC0			(MC33	P)   : MUX 17		Ref (C38p)
-cnt0			(MC16	FB)  : MUX 18		Ref (F84fb)
-select_on		(MC15	FB)  : MUX 19		Ref (E79fb)
-LDS_N			(MC39	P)   : MUX 20		Ref (D61p)
-A23			(MC34	P)   : MUX 21		Ref (C40p)
-DEBUG1			(MC21	P)   : MUX 22		Ref (H125p)
-A16			(MC28	P)   : MUX 23		Ref (B24p)
-inc			(MC2	FB)  : MUX 24		Ref (C38fb)
-XXL_227			(MC13	FB)  : MUX 25		Ref (E76fb)
-cnt1			(MC17	FB)  : MUX 26		Ref (F86fb)
-A18			(MC26	P)   : MUX 27		Ref (B19p)
-normal_beat		(MC11	FB)  : MUX 28		Ref (E71fb)
-cnt1.AR			(MC9	FB)  : MUX 29		Ref (D64fb)
-A15			(MC29	P)   : MUX 30		Ref (B25p)
-XXL_226			(MC14	FB)  : MUX 31		Ref (E78fb)
-A13			(MC31	P)   : MUX 32		Ref (B29p)
-cnt3.AR			(MC7	FB)  : MUX 33		Ref (D61fb)
-A21			(MC36	P)   : MUX 34		Ref (C45p)
-cnt4.AR			(MC6	FB)  : MUX 35		Ref (D59fb)
-strobe_on		(MC3	FB)  : MUX 36		Ref (C39fb)
-cnt5			(MC19	FB)  : MUX 37		Ref (F95fb)
-UDS_N			(MC40	P)   : MUX 38		Ref (D64p)
-XXL_225			(MC12	FB)  : MUX 39		Ref (E74fb)
+cnt5			(MC13	FB)  : MUX 0		Ref (F88fb)
+cf0_sel			(MC1	FB)  : MUX 1		Ref (A16fb)
+select_on		(MC3	FB)  : MUX 3		Ref (C48fb)
+DEBUG1			(MC16	P)   : MUX 4		Ref (H125p)
+inc			(MC2	FB)  : MUX 6		Ref (C33fb)
+ram_sel			(MC11	FB)  : MUX 7		Ref (E76fb)
+LDS_N			(MC24	P)   : MUX 8		Ref (D61p)
+beat			(MC9	FB)  : MUX 9		Ref (D64fb)
+cnt1			(MC6	FB)  : MUX 11		Ref (D61fb)
+UDS_N			(MC25	P)   : MUX 12		Ref (D64p)
+cnt3			(MC7	FB)  : MUX 13		Ref (D62fb)
+A15			(MC20	P)   : MUX 14		Ref (B25p)
+strobe_on		(MC12	FB)  : MUX 17		Ref (E79fb)
+cnt4			(MC8	FB)  : MUX 19		Ref (D63fb)
+cnt0			(MC4	FB)  : MUX 21		Ref (D59fb)
+A2			(MC19	P)   : MUX 22		Ref (A14p)
+A14			(MC21	P)   : MUX 24		Ref (B27p)
+cnt6			(MC15	FB)  : MUX 25		Ref (F96fb)
+RW_RD			(MC23	P)   : MUX 26		Ref (D59p)
+cnt2			(MC5	FB)  : MUX 27		Ref (D60fb)
+A3			(MC18	P)   : MUX 28		Ref (A13p)
+A12			(MC17	P)   : MUX 31		Ref (A3p)
+A13			(MC22	P)   : MUX 32		Ref (B29p)
+cnt7			(MC14	FB)  : MUX 37		Ref (F95fb)
+io_base			(MC10	FB)  : MUX 39		Ref (E74fb)
 
-FanIn assignment for block G [24]
+FanIn assignment for block G [26]
 {
-A14,A12,A18,A22,A23,A21,A17,A3,A2,A16,A20,A13,A19,A15,
+A14,A13,A2,A3,A15,A12,
 DEBUG1,
-FC1,FC0,
 LDS_N,
 RW_RD,
 UDS_N,
-cf0_sel,
-normal_beat,
+VPA_N,
+cnt4,cnt6,cf0_sel,cnt3,cnt0,cnt7,cnt1,cnt2,cnt5,
+fast_delay,
+io_base,
+mapped,
+ready,
 select_on,strobe_on,
 }
 Multiplexer assignment for block G
-A14			(MC14	P)   : MUX 2		Ref (B27p)
-DEBUG1			(MC5	P)   : MUX 4		Ref (H125p)
-select_on		(MC4	FB)  : MUX 5		Ref (E79fb)
-UDS_N			(MC24	P)   : MUX 6		Ref (D64p)
-A12			(MC6	P)   : MUX 7		Ref (A3p)
-LDS_N			(MC23	P)   : MUX 8		Ref (D61p)
-A18			(MC10	P)   : MUX 9		Ref (B19p)
-A22			(MC19	P)   : MUX 10		Ref (C43p)
-A23			(MC18	P)   : MUX 11		Ref (C40p)
-A21			(MC20	P)   : MUX 14		Ref (C45p)
-RW_RD			(MC22	P)   : MUX 16		Ref (D59p)
-A17			(MC11	P)   : MUX 17		Ref (B21p)
-FC1			(MC16	P)   : MUX 19		Ref (C37p)
-A3			(MC7	P)   : MUX 20		Ref (A13p)
-A2			(MC8	P)   : MUX 22		Ref (A14p)
-A16			(MC12	P)   : MUX 23		Ref (B24p)
-FC0			(MC17	P)   : MUX 25		Ref (C38p)
-A20			(MC21	P)   : MUX 26		Ref (C46p)
-A13			(MC15	P)   : MUX 32		Ref (B29p)
-A19			(MC9	P)   : MUX 33		Ref (B17p)
-A15			(MC13	P)   : MUX 34		Ref (B25p)
-strobe_on		(MC2	FB)  : MUX 36		Ref (C39fb)
-cf0_sel			(MC1	FB)  : MUX 37		Ref (A15fb)
-normal_beat		(MC3	FB)  : MUX 38		Ref (E71fb)
+mapped			(MC1	FB)  : MUX 1		Ref (A12fb)
+A14			(MC22	P)   : MUX 2		Ref (B27p)
+select_on		(MC5	FB)  : MUX 3		Ref (C48fb)
+DEBUG1			(MC17	P)   : MUX 4		Ref (H125p)
+cnt4			(MC11	FB)  : MUX 5		Ref (D63fb)
+UDS_N			(MC26	P)   : MUX 6		Ref (D64p)
+cnt6			(MC16	FB)  : MUX 7		Ref (F96fb)
+LDS_N			(MC25	P)   : MUX 8		Ref (D61p)
+VPA_N			(MC6	P)   : MUX 9		Ref (D51p)
+cf0_sel			(MC2	FB)  : MUX 11		Ref (A16fb)
+fast_delay		(MC4	FB)  : MUX 12		Ref (C35fb)
+cnt3			(MC10	FB)  : MUX 13		Ref (D62fb)
+A13			(MC23	P)   : MUX 16		Ref (B29p)
+cnt0			(MC7	FB)  : MUX 21		Ref (D59fb)
+A2			(MC20	P)   : MUX 22		Ref (A14p)
+cnt7			(MC15	FB)  : MUX 23		Ref (F95fb)
+cnt1			(MC9	FB)  : MUX 25		Ref (D61fb)
+RW_RD			(MC24	P)   : MUX 26		Ref (D59p)
+cnt2			(MC8	FB)  : MUX 27		Ref (D60fb)
+A3			(MC19	P)   : MUX 28		Ref (A13p)
+ready			(MC3	FB)  : MUX 29		Ref (B32fb)
+A15			(MC21	P)   : MUX 30		Ref (B25p)
+A12			(MC18	P)   : MUX 31		Ref (A3p)
+strobe_on		(MC13	FB)  : MUX 33		Ref (E79fb)
+cnt5			(MC14	FB)  : MUX 34		Ref (F88fb)
+io_base			(MC12	FB)  : MUX 39		Ref (E74fb)
 
-FanIn assignment for block H [39]
+FanIn assignment for block H [25]
 {
-A22,A7,A14,A5,A4,A12,A16,A1,A2,A15,A6,A3,A23,AS_N,A20,A18,A19,A13,A17,A21,
+A3,A7,A14,A12,A1,A15,A2,A4,A5,A13,A6,
 DEBUG1,DEBUG0,D0,
-FC1,FC2,FC0,
+FC2,
 LDS_N,
-RW_RD,RESET_N,
-SPARE0.AR,SPARE0,SYS_INIT,SPARE0.AR,
+RW_RD,
+SPARE0,
 UDS_N,
+beat,
 cf0_sel,
 fail,
-normal_beat,
+io_base,
 ready,
 select_on,
 }
 Multiplexer assignment for block H
-A22			(MC30	P)   : MUX 0		Ref (C43p)
-A7			(MC12	P)   : MUX 1		Ref (A5p)
-A14			(MC24	P)   : MUX 2		Ref (B27p)
-A5			(MC14	P)   : MUX 3		Ref (A8p)
-DEBUG1			(MC9	P)   : MUX 4		Ref (H125p)
-cf0_sel			(MC1	FB)  : MUX 5		Ref (A15fb)
-A4			(MC15	P)   : MUX 6		Ref (A11p)
-A12			(MC11	P)   : MUX 7		Ref (A3p)
-DEBUG0			(MC8	P)   : MUX 8		Ref (H123p)
-A16			(MC22	P)   : MUX 9		Ref (B24p)
-A1			(MC18	P)   : MUX 10		Ref (A16p)
-ready			(MC2	FB)  : MUX 11		Ref (A16fb)
-A2			(MC17	P)   : MUX 12		Ref (A14p)
-DEBUG1.AR		(MC4	FB)  : MUX 13		Ref (D57fb)
-A15			(MC23	P)   : MUX 14		Ref (B25p)
-A6			(MC13	P)   : MUX 15		Ref (A6p)
-SPARE0			(MC10	P)   : MUX 16		Ref (H126p)
-select_on		(MC7	FB)  : MUX 17		Ref (E79fb)
-D0			(MC33	P)   : MUX 18		Ref (D57p)
-FC1			(MC27	P)   : MUX 19		Ref (C37p)
-A3			(MC16	P)   : MUX 20		Ref (A13p)
-A23			(MC29	P)   : MUX 21		Ref (C40p)
-AS_N			(MC37	FB)  : MUX 22		Ref (OE2)
-FC2			(MC26	P)   : MUX 23		Ref (C35p)
-SYS_INIT		(MC38	FB)  : MUX 24		Ref (GCLR)
-FC0			(MC28	P)   : MUX 25		Ref (C38p)
-A20			(MC32	P)   : MUX 26		Ref (C46p)
-fail			(MC3	FB)  : MUX 27		Ref (B30fb)
-normal_beat		(MC6	FB)  : MUX 28		Ref (E71fb)
-A18			(MC20	P)   : MUX 29		Ref (B19p)
-RW_RD			(MC34	P)   : MUX 30		Ref (D59p)
-A19			(MC19	P)   : MUX 31		Ref (B17p)
-A13			(MC25	P)   : MUX 32		Ref (B29p)
-A17			(MC21	P)   : MUX 33		Ref (B21p)
-A21			(MC31	P)   : MUX 34		Ref (C45p)
-LDS_N			(MC35	P)   : MUX 36		Ref (D61p)
-RESET_N			(MC39	FB)  : MUX 37		Ref (OE1)
-UDS_N			(MC36	P)   : MUX 38		Ref (D64p)
-SPARE0.AR			(MC5	FB)  : MUX 39		Ref (D62fb)
+A3			(MC15	P)   : MUX 0		Ref (A13p)
+A7			(MC11	P)   : MUX 1		Ref (A5p)
+A14			(MC19	P)   : MUX 2		Ref (B27p)
+cf0_sel			(MC1	FB)  : MUX 3		Ref (A16fb)
+DEBUG1			(MC8	P)   : MUX 4		Ref (H125p)
+SPARE0			(MC9	P)   : MUX 6		Ref (H126p)
+A12			(MC10	P)   : MUX 7		Ref (A3p)
+DEBUG0			(MC7	P)   : MUX 8		Ref (H123p)
+A1			(MC17	P)   : MUX 10		Ref (A16p)
+fail			(MC6	FB)  : MUX 11		Ref (G112fb)
+A15			(MC18	P)   : MUX 14		Ref (B25p)
+io_base			(MC5	FB)  : MUX 17		Ref (E74fb)
+D0			(MC22	P)   : MUX 18		Ref (D57p)
+LDS_N			(MC24	P)   : MUX 20		Ref (D61p)
+A2			(MC16	P)   : MUX 22		Ref (A14p)
+beat			(MC4	FB)  : MUX 23		Ref (D64fb)
+A4			(MC14	P)   : MUX 24		Ref (A11p)
+A5			(MC13	P)   : MUX 25		Ref (A8p)
+RW_RD			(MC23	P)   : MUX 26		Ref (D59p)
+ready			(MC2	FB)  : MUX 29		Ref (B32fb)
+A13			(MC20	P)   : MUX 32		Ref (B29p)
+A6			(MC12	P)   : MUX 33		Ref (A6p)
+FC2			(MC21	P)   : MUX 35		Ref (C35p)
+UDS_N			(MC25	P)   : MUX 38		Ref (D64p)
+select_on		(MC3	FB)  : MUX 39		Ref (C48fb)
 
-Warning : JEDEC file not created
+Creating JEDEC file Z:\home\emaj\git\misa\src\cpld\misa.jed ...
 
 PLCC84 programmed logic:
 -----------------------------------
@@ -718,6 +621,10 @@ PLCC84 programmed logic:
 	# (RESET_N & !SYS_INIT & !uart_req_sync.Q & cf_req_sync.Q));
 
 !IPL2_N = (RESET_N & !SYS_INIT & uart_req_sync.Q);
+
+beat = ((!AS_N & RESET_N & !SYS_INIT & FC0 & FC1 & FC2)
+	# (!AS_N & RESET_N & !SYS_INIT & !UDS_N)
+	# (!AS_N & RESET_N & !SYS_INIT & !LDS_N));
 
 cf_ready_meta.D = CF_IORDY;
 
@@ -758,35 +665,26 @@ uart_req_meta.D = !UART_IRQ_N;
 
 uart_req_sync.D = uart_req_meta.Q;
 
-normal_beat = ((FC0 & !FC1 & !AS_N & RESET_N & !SYS_INIT & !LDS_N)
-	# (!FC0 & FC1 & !AS_N & RESET_N & !SYS_INIT & !UDS_N)
-	# (!FC0 & FC1 & !AS_N & RESET_N & !SYS_INIT & !LDS_N)
-	# (FC0 & !FC1 & !AS_N & RESET_N & !SYS_INIT & !UDS_N));
+normal_beat = ((FC0 & !FC1 & beat)
+	# (!FC0 & FC1 & beat));
 
-!select_on.D = ((!select_on.Q & !RESET_N)
-	# XXL_224
-	# (!select_on.Q & AS_N));
+!select_on.D = ((!select_on.Q & !cnt0.Q & !cnt1.Q & !cnt2.Q & !cnt3.Q & !cnt4.Q & !cnt5.Q & !cnt6.Q & !cnt7.Q)
+	# (!select_on.Q & !beat));
 
-strobe_on.D = ((!AS_N & RESET_N & !SYS_INIT & !fast_delay & !LDS_N)
-	# strobe_on.Q
-	# (!AS_N & RESET_N & !SYS_INIT & !fast_delay & FC0 & FC1 & FC2)
-	# (!AS_N & RESET_N & !SYS_INIT & !fast_delay & !UDS_N));
+strobe_on.D = ((beat & !fast_delay)
+	# strobe_on.Q);
 
-!VPA_N = ((A3 & !AS_N & FC0 & FC1 & FC2 & RESET_N & RW_RD & !SYS_INIT & !A1 & !A2)
-	# (!A3 & !AS_N & FC0 & FC1 & FC2 & RESET_N & RW_RD & !SYS_INIT & A2)
-	# (!A3 & !AS_N & FC0 & FC1 & FC2 & RESET_N & RW_RD & !SYS_INIT & A1));
+!VPA_N = ((!A3 & FC0 & FC1 & FC2 & RW_RD & beat & A1)
+	# (!A3 & FC0 & FC1 & FC2 & RW_RD & beat & A2)
+	# (A3 & FC0 & FC1 & FC2 & RW_RD & beat & !A2 & !A1));
 
-!BERR_N = ((VPA_N & !AS_N & RESET_N & !SYS_INIT & !SPARE0.Q & DEBUG1.Q & !LDS_N)
-	# (VPA_N & !AS_N & RESET_N & !SYS_INIT & !SPARE0.Q & DEBUG1.Q & !UDS_N)
-	# (VPA_N & !AS_N & RESET_N & !SYS_INIT & !SPARE0.Q & DEBUG1.Q & FC0 & FC1 & FC2));
+!BERR_N = (VPA_N & !SPARE0.Q & DEBUG1.Q & beat);
 
-!DTACK_N = ((VPA_N & !AS_N & RESET_N & !SYS_INIT & SPARE0.Q & !DEBUG1.Q & !LDS_N)
-	# (VPA_N & !AS_N & RESET_N & !SYS_INIT & SPARE0.Q & !DEBUG1.Q & !UDS_N)
-	# (VPA_N & !AS_N & RESET_N & !SYS_INIT & SPARE0.Q & !DEBUG1.Q & FC0 & FC1 & FC2));
+!DTACK_N = (VPA_N & SPARE0.Q & !DEBUG1.Q & beat);
 
-inc = ((!AS_N & RESET_N & !SYS_INIT & !SPARE0.Q & !DEBUG1.Q & VPA_N & maxed & FC0 & FC1 & FC2)
-	# (!AS_N & RESET_N & !SYS_INIT & !SPARE0.Q & !DEBUG1.Q & VPA_N & maxed & !UDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & !SPARE0.Q & !DEBUG1.Q & VPA_N & maxed & !LDS_N));
+inc = (beat & !SPARE0.Q & !DEBUG1.Q & VPA_N & maxed);
+
+io_base = (!A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat);
 
 ram_sel = ((!A20 & !A21 & !A22 & !A23 & normal_beat & !RW_RD)
 	# (!A20 & !A21 & !A22 & !A23 & normal_beat & DEBUG0.Q));
@@ -808,70 +706,48 @@ rom_sel = ((!A20 & !A21 & !A22 & !A23 & RW_RD & normal_beat & !DEBUG0.Q)
 
 !ROM_OE_N = (!DEBUG1.Q & rom_sel);
 
-cf0_sel = ((A12 & !A13 & !A14 & !A15 & !LDS_N & !UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat & !A2 & !A1 & !A3)
-	# (A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat & A3)
-	# (A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat & A1)
-	# (A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat & A2));
+cf0_sel = ((A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base & A2)
+	# (A12 & !A13 & !A14 & !A15 & !LDS_N & !UDS_N & io_base & !A1 & !A2 & !A3)
+	# (A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base & A3)
+	# (A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base & A1));
 
-!cf1_sel = (A2 & A3 & !A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat);
+!cf1_sel = (A2 & A3 & !A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base);
 
-cnt0.D = ((!cnt0.Q & inc)
-	# (cnt0.Q & !inc));
+!exp0_sel = (!A12 & !A13 & A14 & !A15 & !LDS_N & UDS_N & io_base);
 
-cnt1.D = ((cnt1.Q & !inc)
-	# (cnt1.Q & !cnt0.Q)
-	# (!cnt1.Q & cnt0.Q & inc));
+!exp1_sel = (A12 & !A13 & A14 & !A15 & !LDS_N & UDS_N & io_base);
 
-cnt2.D = ((!cnt2.Q & cnt1.Q & cnt0.Q & inc)
-	# (cnt2.Q & !inc)
-	# (cnt2.Q & !cnt0.Q)
-	# (cnt2.Q & !cnt1.Q));
+!sys_sel = (!A1 & !A2 & !A3 & !A4 & !A5 & !A6 & !A7 & !A12 & A13 & A14 & !A15 & FC2 & !LDS_N & !RW_RD & UDS_N & io_base);
 
-cnt3.D = XXL_225;
+!vid_sel = (A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base);
 
-cnt4.D = (XXL_226
-	# (cnt4.Q & !cnt0.Q));
+!uart_sel = (!A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base);
 
-cnt5.D = ((cnt5.Q & !cnt0.Q)
-	# XXL_227
-	# (cnt5.Q & !inc));
+ATM_228 = (cnt1.Q & cnt2.Q & cnt0.Q & inc);
 
-cnt6.D = ((cnt6.Q & !inc)
-	# (cnt6.Q & !cnt0.Q)
-	# XXL_228
-	# (!cnt6.Q & cnt0.Q & cnt1.Q & cnt2.Q & cnt3.Q & cnt4.Q & cnt5.Q & inc));
+ATM_231 = (cnt0.Q & inc);
 
-cnt7.D = ((cnt7.Q & !cnt2.Q)
-	# (cnt7.Q & !cnt3.Q)
-	# (cnt7.Q & !cnt4.Q)
-	# (cnt7.Q & !cnt5.Q)
-	# (cnt7.Q & !cnt6.Q)
-	# (!cnt7.Q & cnt1.Q & cnt2.Q & cnt3.Q & cnt4.Q & cnt5.Q & cnt6.Q & cnt0.Q & inc)
-	# (cnt7.Q & !inc)
-	# (cnt7.Q & !cnt0.Q)
-	# (cnt7.Q & !cnt1.Q));
+ATM_234 = (cnt1.Q & cnt0.Q & inc);
 
-!exp0_sel = (!A12 & !A13 & A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat);
+ATM_237 = (cnt1.Q & cnt2.Q & cnt3.Q & cnt0.Q & inc);
 
-!exp1_sel = (A12 & !A13 & A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat);
+ATM_240 = (cnt1.Q & cnt2.Q & cnt3.Q & cnt4.Q & cnt0.Q & inc);
 
-!sys_sel = (!A1 & !A2 & !A3 & !A4 & !A5 & !A6 & !A7 & !A12 & A13 & A14 & !A15 & FC2 & !LDS_N & !RW_RD & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat);
+ATM_243 = (cnt1.Q & cnt2.Q & cnt3.Q & cnt4.Q & cnt5.Q & cnt0.Q & inc);
 
-!vid_sel = (A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat);
+ATM_246 = (cnt1.Q & cnt2.Q & cnt3.Q & cnt4.Q & cnt5.Q & cnt6.Q & cnt0.Q & inc);
 
-!uart_sel = (!A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat);
-
-!CF_CS1_N = (!DEBUG1.Q & select_on.Q & A2 & A3 & !A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat);
+!CF_CS1_N = (!DEBUG1.Q & select_on.Q & A2 & A3 & !A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base);
 
 !CF_CS0_N = (!DEBUG1.Q & select_on.Q & cf0_sel);
 
-!EXP_CS0_N = (!DEBUG1.Q & select_on.Q & !A12 & !A13 & A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat);
+!EXP_CS0_N = (!DEBUG1.Q & select_on.Q & !A12 & !A13 & A14 & !A15 & !LDS_N & UDS_N & io_base);
 
-!EXP_CS1_N = (!DEBUG1.Q & select_on.Q & A12 & !A13 & A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat);
+!EXP_CS1_N = (!DEBUG1.Q & select_on.Q & A12 & !A13 & A14 & !A15 & !LDS_N & UDS_N & io_base);
 
-!UART_CS_N = (!DEBUG1.Q & select_on.Q & !A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat);
+!UART_CS_N = (!DEBUG1.Q & select_on.Q & !A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base);
 
-!VID_CS_N = (!DEBUG1.Q & select_on.Q & A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat);
+!VID_CS_N = (!DEBUG1.Q & select_on.Q & A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base);
 
 !cf_sel = (!cf0_sel & cf1_sel);
 
@@ -879,19 +755,37 @@ cnt7.D = ((cnt7.Q & !cnt2.Q)
 
 !fast_sel = (!ram_sel & !rom_sel & sys_sel);
 
+mapped = (VPA_N & !cf0_sel & cf1_sel & exp0_sel & exp1_sel & !ram_sel & !rom_sel & sys_sel & uart_sel & vid_sel);
+
+cnt0.D = cnt0.Q $ inc;
+
+cnt3.D = ATM_228 $ cnt3.Q;
+
+cnt1.D = ATM_231 $ cnt1.Q;
+
+cnt2.D = ATM_234 $ cnt2.Q;
+
+cnt4.D = ATM_237 $ cnt4.Q;
+
+cnt5.D = ATM_240 $ cnt5.Q;
+
+cnt6.D = ATM_243 $ cnt6.Q;
+
+cnt7.D = ATM_246 $ cnt7.Q;
+
 !CF_RD_N = (RW_RD & !DEBUG1.Q & strobe_on.Q & cf_sel);
 
 !CF_WR_N = (!RW_RD & !DEBUG1.Q & strobe_on.Q & cf_sel);
 
 !IO_RD_N = ((RW_RD & !DEBUG1.Q & strobe_on.Q & exp_sel)
-	# (RW_RD & !DEBUG1.Q & strobe_on.Q & A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat));
+	# (RW_RD & !DEBUG1.Q & strobe_on.Q & A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base));
 
 !IO_WR_N = ((!RW_RD & !DEBUG1.Q & strobe_on.Q & exp_sel)
-	# (!RW_RD & !DEBUG1.Q & strobe_on.Q & A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat));
+	# (!RW_RD & !DEBUG1.Q & strobe_on.Q & A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base));
 
 ready = ((!fast_delay & fast_sel)
-	# (uart_ack_sync.Q & !uart_delay & !A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat)
-	# (!slow_delay & A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat)
+	# (uart_ack_sync.Q & !uart_delay & !A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base)
+	# (!slow_delay & A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base)
 	# (!slow_delay & exp_ready_sync.Q & exp_sel)
 	# (!slow_delay & cf_ready_sync.Q & cf_sel));
 
@@ -899,175 +793,119 @@ ready = ((!fast_delay & fast_sel)
 
 SPARE1 = (!SPARE0.Q & !DEBUG1.Q & slow_sel);
 
-SPARE0.D = ((!AS_N & RESET_N & !SYS_INIT & !DEBUG1.Q & ready & !LDS_N)
-	# SPARE0.Q
-	# (!AS_N & RESET_N & !SYS_INIT & !DEBUG1.Q & ready & FC0 & FC1 & FC2)
-	# (!AS_N & RESET_N & !SYS_INIT & !DEBUG1.Q & ready & !UDS_N));
+SPARE0.D = ((beat & !DEBUG1.Q & ready)
+	# SPARE0.Q);
 
-fail = ((VPA_N & !ready & cnt0.Q & cnt1.Q & cnt2.Q & cnt3.Q & cnt4.Q & cnt5.Q & cnt6.Q & cnt7.Q)
-	# (VPA_N & !fast_delay & !cf0_sel & cf1_sel & exp0_sel & exp1_sel & !ram_sel & !rom_sel & sys_sel & uart_sel & vid_sel));
+fail = ((!fast_delay & mapped)
+	# (VPA_N & !ready & cnt0.Q & cnt1.Q & cnt2.Q & cnt3.Q & cnt4.Q & cnt5.Q & cnt6.Q & cnt7.Q));
 
 DEBUG0.D = (DEBUG0.Q
-	# (D0 & !SPARE0.Q & !DEBUG1.Q & ready & !A1 & !A2 & !A3 & !A4 & !A5 & !A6 & !A7 & !A12 & A13 & A14 & !A15 & FC2 & !LDS_N & !RW_RD & UDS_N & !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat));
+	# (D0 & !SPARE0.Q & !DEBUG1.Q & ready & !A1 & !A2 & !A3 & !A4 & !A5 & !A6 & !A7 & !A12 & A13 & A14 & !A15 & FC2 & !LDS_N & !RW_RD & UDS_N & io_base));
 
-DEBUG1.D = ((!AS_N & RESET_N & !SYS_INIT & !SPARE0.Q & fail & !ready & !LDS_N)
-	# DEBUG1.Q
-	# (!AS_N & RESET_N & !SYS_INIT & !SPARE0.Q & fail & !ready & FC0 & FC1 & FC2)
-	# (!AS_N & RESET_N & !SYS_INIT & !SPARE0.Q & fail & !ready & !UDS_N));
+DEBUG1.D = ((beat & !SPARE0.Q & fail & !ready)
+	# DEBUG1.Q);
 
-!Com_Ctrl_223 = (RESET_N & !SYS_INIT);
-
-XXL_224 = ((!select_on.Q & !FC0 & LDS_N & UDS_N)
-	# (!select_on.Q & LDS_N & UDS_N & !FC1)
-	# (!select_on.Q & LDS_N & UDS_N & !FC2)
-	# (!select_on.Q & !cnt0.Q & !cnt1.Q & !cnt2.Q & !cnt3.Q & !cnt4.Q & !cnt5.Q & !cnt6.Q & !cnt7.Q)
-	# (!select_on.Q & SYS_INIT));
-
-XXL_225 = ((cnt3.Q & !cnt2.Q)
-	# (!cnt3.Q & cnt1.Q & cnt2.Q & cnt0.Q & inc)
-	# (cnt3.Q & !inc)
-	# (cnt3.Q & !cnt0.Q)
-	# (cnt3.Q & !cnt1.Q));
-
-XXL_226 = ((cnt4.Q & !cnt2.Q)
-	# (cnt4.Q & !cnt3.Q)
-	# (!cnt4.Q & cnt1.Q & cnt2.Q & cnt3.Q & cnt0.Q & inc)
-	# (cnt4.Q & !inc)
-	# (cnt4.Q & !cnt1.Q));
-
-XXL_227 = ((cnt5.Q & !cnt2.Q)
-	# (cnt5.Q & !cnt3.Q)
-	# (cnt5.Q & !cnt4.Q)
-	# (!cnt5.Q & cnt1.Q & cnt2.Q & cnt3.Q & cnt4.Q & cnt0.Q & inc)
-	# (cnt5.Q & !cnt1.Q));
-
-XXL_228 = ((cnt6.Q & !cnt2.Q)
-	# (cnt6.Q & !cnt3.Q)
-	# (cnt6.Q & !cnt4.Q)
-	# (cnt6.Q & !cnt5.Q)
-	# (cnt6.Q & !cnt1.Q));
+!FB_247 = (!SYS_INIT & RESET_N);
 
 cf_ready_meta.C = MCLK;
 
-cf_ready_meta.AR = Com_Ctrl_223;
+cf_ready_meta.AR = FB_247;
 
 cf_ready_sync.C = MCLK;
 
-cf_ready_sync.AR = Com_Ctrl_223;
+cf_ready_sync.AR = FB_247;
 
 cf_req_meta.C = MCLK;
 
-cf_req_meta.AR = Com_Ctrl_223;
+cf_req_meta.AR = FB_247;
 
 cf_req_sync.C = MCLK;
 
-cf_req_sync.AR = Com_Ctrl_223;
+cf_req_sync.AR = FB_247;
 
 exp0_req_meta.C = MCLK;
 
-exp0_req_meta.AR = Com_Ctrl_223;
+exp0_req_meta.AR = FB_247;
 
 exp0_req_sync.C = MCLK;
 
-exp0_req_sync.AR = Com_Ctrl_223;
+exp0_req_sync.AR = FB_247;
 
 exp1_req_meta.C = MCLK;
 
-exp1_req_meta.AR = Com_Ctrl_223;
+exp1_req_meta.AR = FB_247;
 
 exp1_req_sync.C = MCLK;
 
-exp1_req_sync.AR = Com_Ctrl_223;
+exp1_req_sync.AR = FB_247;
 
 exp_ready_meta.C = MCLK;
 
-exp_ready_meta.AR = Com_Ctrl_223;
+exp_ready_meta.AR = FB_247;
 
 exp_ready_sync.C = MCLK;
 
-exp_ready_sync.AR = Com_Ctrl_223;
+exp_ready_sync.AR = FB_247;
 
 uart_ack_meta.C = MCLK;
 
-uart_ack_meta.AR = Com_Ctrl_223;
+uart_ack_meta.AR = FB_247;
 
 uart_ack_sync.C = MCLK;
 
-uart_ack_sync.AR = Com_Ctrl_223;
+uart_ack_sync.AR = FB_247;
 
 uart_req_meta.C = MCLK;
 
-uart_req_meta.AR = Com_Ctrl_223;
+uart_req_meta.AR = FB_247;
 
 uart_req_sync.C = MCLK;
 
-uart_req_sync.AR = Com_Ctrl_223;
+uart_req_sync.AR = FB_247;
 
 select_on.C = MCLK;
 
-!select_on.AR = ((!AS_N & RESET_N & !SYS_INIT & !LDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & !UDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & FC0 & FC1 & FC2));
+select_on.AR = !beat;
 
 strobe_on.C = MCLK;
 
-!strobe_on.AR = ((!AS_N & RESET_N & !SYS_INIT & !LDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & !UDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & FC0 & FC1 & FC2));
+strobe_on.AR = !beat;
 
 cnt0.C = MCLK;
 
-!cnt0.AR = ((!AS_N & RESET_N & !SYS_INIT & !LDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & !UDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & FC0 & FC1 & FC2));
-
-cnt1.C = MCLK;
-
-!cnt1.AR = ((!AS_N & RESET_N & !SYS_INIT & !LDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & !UDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & FC0 & FC1 & FC2));
-
-cnt2.C = MCLK;
-
-!cnt2.AR = ((!AS_N & RESET_N & !SYS_INIT & !LDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & !UDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & FC0 & FC1 & FC2));
+cnt0.AR = !beat;
 
 cnt3.C = MCLK;
 
-!cnt3.AR = ((!AS_N & RESET_N & !SYS_INIT & !LDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & !UDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & FC0 & FC1 & FC2));
+cnt3.AR = !beat;
+
+cnt1.C = MCLK;
+
+cnt1.AR = !beat;
+
+cnt2.C = MCLK;
+
+cnt2.AR = !beat;
 
 cnt4.C = MCLK;
 
-!cnt4.AR = ((!AS_N & RESET_N & !SYS_INIT & !LDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & !UDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & FC0 & FC1 & FC2));
+cnt4.AR = !beat;
 
 cnt5.C = MCLK;
 
-!cnt5.AR = ((!AS_N & RESET_N & !SYS_INIT & !LDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & !UDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & FC0 & FC1 & FC2));
+cnt5.AR = !beat;
 
 cnt6.C = MCLK;
 
-!cnt6.AR = ((!AS_N & RESET_N & !SYS_INIT & !LDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & !UDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & FC0 & FC1 & FC2));
+cnt6.AR = !beat;
 
 cnt7.C = MCLK;
 
-!cnt7.AR = ((!AS_N & RESET_N & !SYS_INIT & !LDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & !UDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & FC0 & FC1 & FC2));
+cnt7.AR = !beat;
 
 SPARE0.C = MCLK;
 
-!SPARE0.AR = ((!AS_N & RESET_N & !SYS_INIT & !LDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & !UDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & FC0 & FC1 & FC2));
+SPARE0.AR = !beat;
 
 DEBUG0.C = MCLK;
 
@@ -1075,9 +913,7 @@ DEBUG0.AR = SYS_INIT;
 
 DEBUG1.C = MCLK;
 
-!DEBUG1.AR = ((!AS_N & RESET_N & !SYS_INIT & !LDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & !UDS_N)
-	# (!AS_N & RESET_N & !SYS_INIT & FC0 & FC1 & FC2));
+DEBUG1.AR = !beat;
 
 
 PLCC84 Pin/Node Placement:
@@ -1150,85 +986,71 @@ Pin 80 = SPARE0; /* MC 126 */
 Pin 81 = SPARE1; /* MC 128 */ 
 Pin 83 = MCLK;
 Pin 84 = RESET_N;
-PINNODE 306 = sys_sel; /* MC 6 Foldback */
-PINNODE 308 = Com_Ctrl_223; /* MC 8 Foldback */
-PINNODE 309 = fast_sel; /* MC 9 Foldback */
-PINNODE 310 = exp_sel; /* MC 10 Foldback */
-PINNODE 311 = cf_sel; /* MC 11 Foldback */
-PINNODE 313 = exp1_sel; /* MC 13 Foldback */
-PINNODE 314 = exp0_sel; /* MC 14 Foldback */
-PINNODE 315 = cf1_sel; /* MC 15 Foldback */
-PINNODE 326 = uart_sel; /* MC 26 Foldback */
-PINNODE 327 = vid_sel; /* MC 27 Foldback */
+PINNODE 310 = FB_247; /* MC 10 Foldback */
+PINNODE 311 = uart_sel; /* MC 11 Foldback */
+PINNODE 312 = vid_sel; /* MC 12 Foldback */
+PINNODE 313 = sys_sel; /* MC 13 Foldback */
+PINNODE 314 = exp1_sel; /* MC 14 Foldback */
+PINNODE 315 = exp0_sel; /* MC 15 Foldback */
+PINNODE 316 = cf1_sel; /* MC 16 Foldback */
+PINNODE 325 = fast_sel; /* MC 25 Foldback */
+PINNODE 326 = exp_sel; /* MC 26 Foldback */
+PINNODE 327 = cf_sel; /* MC 27 Foldback */
 PINNODE 328 = FB_2_sys_sel; /* MC 28 Foldback */
 PINNODE 329 = FB_2_exp1_sel; /* MC 29 Foldback */
 PINNODE 330 = FB_2_exp0_sel; /* MC 30 Foldback */
 PINNODE 331 = FB_2_cf1_sel; /* MC 31 Foldback */
-PINNODE 338 = maxed; /* MC 38 Foldback */
-PINNODE 343 = FB_3_Com_Ctrl_223; /* MC 43 Foldback */
-PINNODE 394 = FB_6_cf_sel; /* MC 94 Foldback */
-PINNODE 395 = FB_6_cf1_sel; /* MC 95 Foldback */
+PINNODE 347 = FB_3_FB_247; /* MC 47 Foldback */
+PINNODE 348 = maxed; /* MC 48 Foldback */
+PINNODE 395 = FB_6_cf_sel; /* MC 95 Foldback */
+PINNODE 396 = FB_6_cf1_sel; /* MC 96 Foldback */
 PINNODE 408 = FB_7_exp_sel; /* MC 108 Foldback */
 PINNODE 409 = FB_7_cf_sel; /* MC 109 Foldback */
 PINNODE 410 = FB_7_exp1_sel; /* MC 110 Foldback */
 PINNODE 411 = FB_7_exp0_sel; /* MC 111 Foldback */
 PINNODE 412 = FB_7_cf1_sel; /* MC 112 Foldback */
-PINNODE 422 = slow_sel; /* MC 122 Foldback */
-PINNODE 423 = FB_8_vid_sel; /* MC 123 Foldback */
-PINNODE 424 = FB_8_exp1_sel; /* MC 124 Foldback */
+PINNODE 424 = slow_sel; /* MC 124 Foldback */
+PINNODE 425 = FB_8_vid_sel; /* MC 125 Foldback */
+PINNODE 426 = FB_8_exp1_sel; /* MC 126 Foldback */
 PINNODE 427 = FB_8_exp0_sel; /* MC 127 Foldback */
 PINNODE 428 = FB_8_cf1_sel; /* MC 128 Foldback */
-PINNODE 606 = cf_ready_sync; /* MC 6 Feedback */
+PINNODE 612 = mapped; /* MC 12 Feedback */
 PINNODE 613 = cf_req_meta; /* MC 13 Feedback */
-PINNODE 614 = cf_ready_meta; /* MC 14 Feedback */
-PINNODE 615 = cf0_sel; /* MC 15 Feedback */
-PINNODE 616 = ready; /* MC 16 Feedback */
-PINNODE 628 = slow_delay; /* MC 28 Feedback */
-PINNODE 629 = uart_delay; /* MC 29 Feedback */
-PINNODE 630 = fail; /* MC 30 Feedback */
-PINNODE 631 = fast_delay; /* MC 31 Feedback */
-PINNODE 632 = XXL_228; /* MC 32 Feedback */
-PINNODE 633 = uart_req_sync; /* MC 33 Feedback */
-PINNODE 634 = uart_req_meta; /* MC 34 Feedback */
-PINNODE 635 = uart_ack_meta; /* MC 35 Feedback */
-PINNODE 636 = uart_ack_sync; /* MC 36 Feedback */
-PINNODE 637 = exp_ready_sync; /* MC 37 Feedback */
-PINNODE 638 = inc; /* MC 38 Feedback */
-PINNODE 639 = strobe_on; /* MC 39 Feedback */
-PINNODE 640 = exp1_req_meta; /* MC 40 Feedback */
-PINNODE 641 = exp0_req_sync; /* MC 41 Feedback */
-PINNODE 642 = exp0_req_meta; /* MC 42 Feedback */
-PINNODE 643 = cf_req_sync; /* MC 43 Feedback */
-PINNODE 644 = exp1_req_sync; /* MC 44 Feedback */
-PINNODE 645 = exp_ready_meta; /* MC 45 Feedback */
-PINNODE 646 = XXL_224; /* MC 46 Feedback */
-PINNODE 648 = cnt7; /* MC 48 Feedback */
-PINNODE 650 = cnt2.AR; /* MC 50 Feedback */
-PINNODE 652 = strobe_on.AR; /* MC 52 Feedback */
-PINNODE 654 = select_on.AR; /* MC 54 Feedback */
-PINNODE 655 = cnt7.AR; /* MC 55 Feedback */
-PINNODE 657 = DEBUG1.AR; /* MC 57 Feedback */
-PINNODE 658 = cnt5.AR; /* MC 58 Feedback */
-PINNODE 659 = cnt4.AR; /* MC 59 Feedback */
-PINNODE 660 = cnt6.AR; /* MC 60 Feedback */
-PINNODE 661 = cnt3.AR; /* MC 61 Feedback */
-PINNODE 662 = SPARE0.AR; /* MC 62 Feedback */
-PINNODE 663 = cnt0.AR; /* MC 63 Feedback */
-PINNODE 664 = cnt1.AR; /* MC 64 Feedback */
-PINNODE 666 = ram_sel; /* MC 66 Feedback */
-PINNODE 668 = rom_sel; /* MC 68 Feedback */
-PINNODE 670 = cnt6; /* MC 70 Feedback */
-PINNODE 671 = normal_beat; /* MC 71 Feedback */
-PINNODE 674 = XXL_225; /* MC 74 Feedback */
-PINNODE 676 = XXL_227; /* MC 76 Feedback */
-PINNODE 678 = XXL_226; /* MC 78 Feedback */
-PINNODE 679 = select_on; /* MC 79 Feedback */
-PINNODE 684 = cnt0; /* MC 84 Feedback */
-PINNODE 686 = cnt1; /* MC 86 Feedback */
-PINNODE 688 = cnt4; /* MC 88 Feedback */
-PINNODE 690 = cnt3; /* MC 90 Feedback */
-PINNODE 695 = cnt5; /* MC 95 Feedback */
-PINNODE 696 = cnt2; /* MC 96 Feedback */
+PINNODE 614 = cf_ready_sync; /* MC 14 Feedback */
+PINNODE 615 = cf_ready_meta; /* MC 15 Feedback */
+PINNODE 616 = cf0_sel; /* MC 16 Feedback */
+PINNODE 632 = ready; /* MC 32 Feedback */
+PINNODE 633 = inc; /* MC 33 Feedback */
+PINNODE 634 = slow_delay; /* MC 34 Feedback */
+PINNODE 635 = fast_delay; /* MC 35 Feedback */
+PINNODE 636 = uart_delay; /* MC 36 Feedback */
+PINNODE 637 = uart_req_sync; /* MC 37 Feedback */
+PINNODE 638 = uart_req_meta; /* MC 38 Feedback */
+PINNODE 639 = uart_ack_sync; /* MC 39 Feedback */
+PINNODE 640 = uart_ack_meta; /* MC 40 Feedback */
+PINNODE 641 = exp_ready_sync; /* MC 41 Feedback */
+PINNODE 642 = exp_ready_meta; /* MC 42 Feedback */
+PINNODE 643 = exp1_req_sync; /* MC 43 Feedback */
+PINNODE 644 = exp1_req_meta; /* MC 44 Feedback */
+PINNODE 645 = exp0_req_sync; /* MC 45 Feedback */
+PINNODE 646 = exp0_req_meta; /* MC 46 Feedback */
+PINNODE 647 = cf_req_sync; /* MC 47 Feedback */
+PINNODE 648 = select_on; /* MC 48 Feedback */
+PINNODE 658 = normal_beat; /* MC 58 Feedback */
+PINNODE 659 = cnt0; /* MC 59 Feedback */
+PINNODE 660 = cnt2; /* MC 60 Feedback */
+PINNODE 661 = cnt1; /* MC 61 Feedback */
+PINNODE 662 = cnt3; /* MC 62 Feedback */
+PINNODE 663 = cnt4; /* MC 63 Feedback */
+PINNODE 664 = beat; /* MC 64 Feedback */
+PINNODE 674 = io_base; /* MC 74 Feedback */
+PINNODE 676 = ram_sel; /* MC 76 Feedback */
+PINNODE 678 = rom_sel; /* MC 78 Feedback */
+PINNODE 679 = strobe_on; /* MC 79 Feedback */
+PINNODE 688 = cnt5; /* MC 88 Feedback */
+PINNODE 695 = cnt7; /* MC 95 Feedback */
+PINNODE 696 = cnt6; /* MC 96 Feedback */
+PINNODE 712 = fail; /* MC 112 Feedback */
 
 ** Resource Usage **
 
@@ -1255,162 +1077,162 @@ SO Pin Options Field = Summary of Allocations.
 |__Slew [s,f]         ==  Output Slew/Drive rate, s = slow/low, f = fast/hi drive.
 
 
-MCell Pin# Oe   PinDrive     DCERP  FBDrive        DCERP  Foldback          CascadeOut     TotPT SO
-MC1   0         --                  --                    --                --             0     f- 
-MC2   0         --                  --                    --                --             0     f- 
-MC3   12   --   A12          INPUT  --                    --                --             0     f- 
-MC4   0         --                  --                    --                --             0     f- 
-MC5   11   --   A7           INPUT  --                    --                --             0     f- 
-MC6   10   --   A6           INPUT  cf_ready_sync  Dg-r-  sys_sel           --             3     f- 
-MC7   0         --                  --                    --                --             0     f- 
-MC8   9    --   A5           INPUT  --                    Com_Ctrl_223      --             1     f- 
-MC9   0         --                  --                    fast_sel          --             1     f- 
-MC10  0         --                  --                    exp_sel           --             1     f- 
-MC11  8    --   A4           INPUT  --                    cf_sel            --             1     f- 
-MC12  0         --                  --                    --                --             0     f- 
-MC13  6    --   A3           INPUT  cf_req_meta    Dg-r-  exp1_sel          --             3     f- 
-MC14  5    --   A2           INPUT  cf_ready_meta  Dg-r-  exp0_sel          --             3     f- 
-MC15  0         --                  cf0_sel        C----  cf1_sel           --             5     f- 
-MC16  4    --   A1           INPUT  ready          C----  NA                --             5     f- 
-MC17  22   --   A19          INPUT  --                    --                --             0     f- 
-MC18  0         --                  --                    --                --             0     f- 
-MC19  21   --   A18          INPUT  --                    --                --             0     f- 
-MC20  0         --                  --                    --                --             0     f- 
-MC21  20   --   A17          INPUT  --                    --                --             0     f- 
-MC22  0         --                  --                    --                --             0     f- 
-MC23  0         --                  --                    --                --             0     f- 
-MC24  18   --   A16          INPUT  --                    --                --             0     f- 
-MC25  17   --   A15          INPUT  --                    --                --             0     f- 
-MC26  0         --                  --                    uart_sel          --             1     f- 
-MC27  16   --   A14          INPUT  --                    vid_sel           --             1     f- 
-MC28  0         --                  slow_delay     C----  FB_2_sys_sel      --             3     f- 
-MC29  15   --   A13          INPUT  uart_delay     C----  FB_2_exp1_sel     --             3     f- 
-MC30  0         --                  fail           C----  FB_2_exp0_sel     --             3     f- 
-MC31  0         --                  fast_delay     C----  FB_2_cf1_sel      --             3     f- 
-MC32  14   --   TDI          INPUT  XXL_228        C----  NA                --             5     f- 
-MC33  0         --                  uart_req_sync  Dg-r-  --                --             2     f- 
-MC34  0         --                  uart_req_meta  Dg-r-  --                --             2     f- 
-MC35  31   --   FC2          INPUT  uart_ack_meta  Dg-r-  --                --             2     f- 
-MC36  0         --                  uart_ack_sync  Dg-r-  --                --             2     f- 
-MC37  30   --   FC1          INPUT  exp_ready_sync Dg-r-  --                --             2     f- 
-MC38  29   --   FC0          INPUT  inc            C----  maxed             --             4     f- 
-MC39  0         --                  strobe_on      Dg-r-  NA                --             5     f- 
-MC40  28   --   A23          INPUT  exp1_req_meta  Dg-r-  --                --             2     f- 
-MC41  0         --                  exp0_req_sync  Dg-r-  --                --             2     f- 
-MC42  0         --                  exp0_req_meta  Dg-r-  --                --             2     f- 
-MC43  27   --   A22          INPUT  cf_req_sync    Dg-r-  FB_3_Com_Ctrl_223 --             3     f- 
-MC44  0         --                  exp1_req_sync  Dg-r-  --                --             2     f- 
-MC45  25   --   A21          INPUT  exp_ready_meta Dg-r-  --                --             2     f- 
-MC46  24   --   A20          INPUT  XXL_224        C----  NA                --             5     f- 
-MC47  0         --                  --                    NA                -> cnt7        5     f- 
-MC48  23   --   TMS          INPUT  cnt7           Dg-r-  NA                --             5     f- 
-MC49  41   on   IPL0_N       C----  --                    --                --             2     f- 
-MC50  0         --                  cnt2.AR        C----  --                --             3     f- 
-MC51  40   on   VPA_N        C----  --                    --                --             3     f- 
-MC52  0         --                  strobe_on.AR   C----  --                --             3     f- 
-MC53  39   on   BERR_N       C----  --                    --                --             3     f- 
-MC54  0         --                  select_on.AR   C----  --                --             3     f- 
-MC55  0         --                  cnt7.AR        C----  --                --             3     f- 
-MC56  37   on   DTACK_N      C----  --                    --                --             3     f- 
-MC57  36   --   D0           INPUT  DEBUG1.AR      C----  --                --             3     f- 
-MC58  0         --                  cnt5.AR        C----  --                --             3     f- 
-MC59  35   --   RW_RD        INPUT  cnt4.AR        C----  --                --             3     f- 
-MC60  0         --                  cnt6.AR        C----  --                --             3     f- 
-MC61  34   --   LDS_N        INPUT  cnt3.AR        C----  --                --             3     f- 
-MC62  0         --                  SPARE0.AR      C----  --                --             3     f- 
-MC63  0         --                  cnt0.AR        C----  --                --             3     f- 
-MC64  33   --   UDS_N        INPUT  cnt1.AR        C----  --                --             3     f- 
-MC65  44   on   IPL1_N       C----  --                    --                --             2     f- 
-MC66  0         --                  ram_sel        C----  --                --             2     f- 
-MC67  45   on   IPL2_N       C----  --                    --                --             1     f- 
-MC68  0         --                  rom_sel        C----  --                --             2     f- 
-MC69  46   on   ROML_CS_N    C----  --                    --                --             1     f- 
-MC70  0         --                  cnt6           Dg-r-  NA                --             5     f- 
-MC71  0         --                  normal_beat    C----  --                --             4     f- 
-MC72  48   on   ROMH_CS_N    C----  --                    --                --             1     f- 
-MC73  49   on   ROM_OE_N     C----  --                    --                --             1     f- 
-MC74  0         --                  XXL_225        C----  NA                --             5     f- 
-MC75  50   on   RAML_CS_N    C----  --                    --                --             1     f- 
-MC76  0         --                  XXL_227        C----  NA                --             5     f- 
-MC77  51   on   RAMH_CS_N    C----  --                    --                --             1     f- 
-MC78  0         --                  XXL_226        C----  NA                --             5     f- 
-MC79  0         --                  select_on      Dg-r-  --                --             4     f- 
-MC80  52   on   RAM_OE_N     C----  --                    --                --             1     f- 
-MC81  0         --                  --                    --                --             0     f- 
-MC82  0         --                  --                    --                --             0     f- 
-MC83  54   on   RAM_WE_N     C----  --                    --                --             1     f- 
-MC84  0         --                  cnt0           C----  --                --             0     f- 
-MC85  55        UART_CS_N    C----  --                    --                --             0     f- 
-MC86  56        UART_DTACK_N INPUT  cnt1           C----  --                --             0     f- 
-MC87  0         --                  --                    --                --             0     f- 
-MC88  57        UART_IRQ_N   INPUT  cnt4           C----  --                --             0     f- 
-MC89  0         --                  --                    --                --             0     f- 
-MC90  0         --                  cnt3           C----  --                --             0     f- 
-MC91  58        CF_CS0_N     C----  --                    --                --             0     f- 
-MC92  0         --                  --                    --                --             0     f- 
-MC93  60        CF_CS1_N     C----  --                    --                --             0     f- 
-MC94  61        CF_RD_N      C----  --                    FB_6_cf_sel       --             0     f- 
-MC95  0         --                  cnt5           C----  FB_6_cf1_sel      --             0     f- 
-MC96  62        TCK          INPUT  cnt2           C----  NA                --             0     f- 
-MC97  63        CF_WR_N      C----  --                    --                --             0     f- 
-MC98  0         --                  --                    --                --             0     f- 
-MC99  64        CF_IORDY     INPUT  --                    --                --             0     f- 
-MC100 0         --                  --                    --                --             0     f- 
-MC101 65        CF_IRQ       INPUT  --                    --                --             0     f- 
-MC102 0         --                  --                    --                --             0     f- 
-MC103 0         --                  --                    --                --             0     f- 
-MC104 67        VID_CS_N     C----  --                    --                --             0     f- 
-MC105 68        IO_RD_N      C----  --                    --                --             0     f- 
-MC106 0         --                  --                    --                --             0     f- 
-MC107 69        IO_WR_N      C----  --                    --                --             0     f- 
-MC108 0         --                  --                    FB_7_exp_sel      --             0     f- 
-MC109 70        EXP_CS0_N    C----  --                    FB_7_cf_sel       --             0     f- 
-MC110 0         --                  --                    FB_7_exp1_sel     --             0     f- 
-MC111 0         --                  --                    FB_7_exp0_sel     --             0     f- 
-MC112 71        TDO          C----  --                    FB_7_cf1_sel      --             0     f- 
-MC113 0         --                  --                    --                --             0     f- 
-MC114 0         --                  --                    --                --             0     f- 
-MC115 73        EXP_CS1_N    C----  --                    --                --             0     f- 
-MC116 0         --                  --                    --                --             0     f- 
-MC117 74        EXP_IRQ0_N   INPUT  --                    --                --             0     f- 
-MC118 75        EXP_IRQ1_N   INPUT  --                    --                --             0     f- 
-MC119 0         --                  --                    --                --             0     f- 
-MC120 76        EXP_WAIT_N   INPUT  --                    --                --             0     f- 
-MC121 0         --                  --                    --                --             0     f- 
-MC122 0         --                  --                    slow_sel          --             0     f- 
-MC123 77        DEBUG0       C----  --                    FB_8_vid_sel      --             0     f- 
-MC124 0         --                  --                    FB_8_exp1_sel     --             0     f- 
-MC125 79        DEBUG1       C----  --                    NA                --             0     f- 
-MC126 80        SPARE0       C----  --                    NA                --             0     f- 
-MC127 0         --                  --                    FB_8_exp0_sel     --             0     f- 
-MC128 81        SPARE1       C----  --                    FB_8_cf1_sel      --             0     f- 
-MC0   2         AS_N         INPUT  --                    --                --             0     f- 
-MC0   1         SYS_INIT     INPUT  --                    --                --             0     f- 
-MC0   84        RESET_N      INPUT  --                    --                --             0     f- 
-MC0   83        MCLK         INPUT  --                    --                --             0     f- 
+MCell Pin# Oe   PinDrive     DCERP  FBDrive        DCERP  Foldback      CascadeOut     TotPT SO
+MC1   0         --                  --                    --            --             0     f- 
+MC2   0         --                  --                    --            --             0     f- 
+MC3   12   --   A12          INPUT  --                    --            --             0     f- 
+MC4   0         --                  --                    --            --             0     f- 
+MC5   11   --   A7           INPUT  --                    --            --             0     f- 
+MC6   10   --   A6           INPUT  --                    --            --             0     f- 
+MC7   0         --                  --                    --            --             0     f- 
+MC8   9    --   A5           INPUT  --                    --            --             0     f- 
+MC9   0         --                  --                    --            --             0     f- 
+MC10  0         --                  --                    FB_247        --             1     f- 
+MC11  8    --   A4           INPUT  --                    uart_sel      --             1     f- 
+MC12  0         --                  mapped         C----  vid_sel       --             2     f- 
+MC13  6    --   A3           INPUT  cf_req_meta    Dg-r-  sys_sel       --             3     f- 
+MC14  5    --   A2           INPUT  cf_ready_sync  Dg-r-  exp1_sel      --             3     f- 
+MC15  0         --                  cf_ready_meta  Dg-r-  exp0_sel      --             3     f- 
+MC16  4    --   A1           INPUT  cf0_sel        C----  cf1_sel       --             5     f- 
+MC17  22   --   A19          INPUT  --                    --            --             0     f- 
+MC18  0         --                  --                    --            --             0     f- 
+MC19  21   --   A18          INPUT  --                    --            --             0     f- 
+MC20  0         --                  --                    --            --             0     f- 
+MC21  20   --   A17          INPUT  --                    --            --             0     f- 
+MC22  0         --                  --                    --            --             0     f- 
+MC23  0         --                  --                    --            --             0     f- 
+MC24  18   --   A16          INPUT  --                    --            --             0     f- 
+MC25  17   --   A15          INPUT  --                    fast_sel      --             1     f- 
+MC26  0         --                  --                    exp_sel       --             1     f- 
+MC27  16   --   A14          INPUT  --                    cf_sel        --             1     f- 
+MC28  0         --                  --                    FB_2_sys_sel  --             1     f- 
+MC29  15   --   A13          INPUT  --                    FB_2_exp1_sel --             1     f- 
+MC30  0         --                  --                    FB_2_exp0_sel --             1     f- 
+MC31  0         --                  --                    FB_2_cf1_sel  --             1     f- 
+MC32  14   --   TDI          INPUT  ready          C----  NA            --             5     f- 
+MC33  0         --                  inc            C----  --            --             1     f- 
+MC34  0         --                  slow_delay     C----  --            --             2     f- 
+MC35  31   --   FC2          INPUT  fast_delay     C----  --            --             2     f- 
+MC36  0         --                  uart_delay     C----  --            --             2     f- 
+MC37  30   --   FC1          INPUT  uart_req_sync  Dg-r-  --            --             2     f- 
+MC38  29   --   FC0          INPUT  uart_req_meta  Dg-r-  --            --             2     f- 
+MC39  0         --                  uart_ack_sync  Dg-r-  --            --             2     f- 
+MC40  28   --   A23          INPUT  uart_ack_meta  Dg-r-  --            --             2     f- 
+MC41  0         --                  exp_ready_sync Dg-r-  --            --             2     f- 
+MC42  0         --                  exp_ready_meta Dg-r-  --            --             2     f- 
+MC43  27   --   A22          INPUT  exp1_req_sync  Dg-r-  --            --             2     f- 
+MC44  0         --                  exp1_req_meta  Dg-r-  --            --             2     f- 
+MC45  25   --   A21          INPUT  exp0_req_sync  Dg-r-  --            --             2     f- 
+MC46  24   --   A20          INPUT  exp0_req_meta  Dg-r-  --            --             2     f- 
+MC47  0         --                  cf_req_sync    Dg-r-  FB_3_FB_247   --             3     f- 
+MC48  23   --   TMS          INPUT  select_on      Dg-r-  maxed         --             4     f- 
+MC49  41   on   IPL0_N       C----  --                    --            --             2     f- 
+MC50  0         --                  --                    --            --             0     f- 
+MC51  40   on   VPA_N        C----  --                    --            --             3     f- 
+MC52  0         --                  --                    --            --             0     f- 
+MC53  39   on   BERR_N       C----  --                    --            --             1     f- 
+MC54  0         --                  --                    --            --             0     f- 
+MC55  0         --                  --                    --            --             0     f- 
+MC56  37   on   DTACK_N      C----  --                    --            --             1     f- 
+MC57  36   --   D0           INPUT  --                    --            --             0     f- 
+MC58  0         --                  normal_beat    C----  --            --             2     f- 
+MC59  35   --   RW_RD        INPUT  cnt0           Dg-r-  --            --             3     f- 
+MC60  0         --                  cnt2           Dg-r-  --            --             3     f- 
+MC61  34   --   LDS_N        INPUT  cnt1           Dg-r-  --            --             3     f- 
+MC62  0         --                  cnt3           Dg-r-  --            --             3     f- 
+MC63  0         --                  cnt4           Dg-r-  --            --             3     f- 
+MC64  33   --   UDS_N        INPUT  beat           C----  --            --             3     f- 
+MC65  44   on   IPL1_N       C----  --                    --            --             2     f- 
+MC66  0         --                  --                    --            --             0     f- 
+MC67  45   on   IPL2_N       C----  --                    --            --             1     f- 
+MC68  0         --                  --                    --            --             0     f- 
+MC69  46   on   ROML_CS_N    C----  --                    --            --             1     f- 
+MC70  0         --                  --                    --            --             0     f- 
+MC71  0         --                  --                    --            --             0     f- 
+MC72  48   on   ROMH_CS_N    C----  --                    --            --             1     f- 
+MC73  49   on   ROM_OE_N     C----  --                    --            --             1     f- 
+MC74  0         --                  io_base        C----  --            --             1     f- 
+MC75  50   on   RAML_CS_N    C----  --                    --            --             1     f- 
+MC76  0         --                  ram_sel        C----  --            --             2     f- 
+MC77  51   on   RAMH_CS_N    C----  --                    --            --             1     f- 
+MC78  0         --                  rom_sel        C----  --            --             2     f- 
+MC79  0         --                  strobe_on      Dg-r-  --            --             3     f- 
+MC80  52   on   RAM_OE_N     C----  --                    --            --             1     f- 
+MC81  0         --                  --                    --            --             0     f- 
+MC82  0         --                  --                    --            --             0     f- 
+MC83  54   on   RAM_WE_N     C----  --                    --            --             1     f- 
+MC84  0         --                  --                    --            --             0     f- 
+MC85  55   on   UART_CS_N    C----  --                    --            --             1     f- 
+MC86  56   --   UART_DTACK_N INPUT  --                    --            --             0     f- 
+MC87  0         --                  --                    --            --             0     f- 
+MC88  57   --   UART_IRQ_N   INPUT  cnt5           Dg-r-  --            --             3     f- 
+MC89  0         --                  --                    --            --             0     f- 
+MC90  0         --                  --                    --            --             0     f- 
+MC91  58   on   CF_CS0_N     C----  --                    --            --             1     f- 
+MC92  0         --                  --                    --            --             0     f- 
+MC93  60   on   CF_CS1_N     C----  --                    --            --             1     f- 
+MC94  61   on   CF_RD_N      C----  --                    --            --             1     f- 
+MC95  0         --                  cnt7           Dg-r-  FB_6_cf_sel   --             4     f- 
+MC96  62   --   TCK          INPUT  cnt6           Dg-r-  FB_6_cf1_sel  --             4     f- 
+MC97  63   on   CF_WR_N      C----  --                    --            --             1     f- 
+MC98  0         --                  --                    --            --             0     f- 
+MC99  64   --   CF_IORDY     INPUT  --                    --            --             0     f- 
+MC100 0         --                  --                    --            --             0     f- 
+MC101 65   --   CF_IRQ       INPUT  --                    --            --             0     f- 
+MC102 0         --                  --                    --            --             0     f- 
+MC103 0         --                  --                    --            --             0     f- 
+MC104 67   on   VID_CS_N     C----  --                    --            --             1     f- 
+MC105 68   on   IO_RD_N      C----  --                    --            --             2     f- 
+MC106 0         --                  --                    --            --             0     f- 
+MC107 69   on   IO_WR_N      C----  --                    --            --             2     f- 
+MC108 0         --                  --                    FB_7_exp_sel  --             1     f- 
+MC109 70   on   EXP_CS0_N    C----  --                    FB_7_cf_sel   --             2     f- 
+MC110 0         --                  --                    FB_7_exp1_sel --             1     f- 
+MC111 0         --                  --                    FB_7_exp0_sel --             1     f- 
+MC112 71   --   TDO          C----  fail           C----  FB_7_cf1_sel  --             3     f- 
+MC113 0         --                  --                    --            --             0     f- 
+MC114 0         --                  --                    --            --             0     f- 
+MC115 73   on   EXP_CS1_N    C----  --                    --            --             1     f- 
+MC116 0         --                  --                    --            --             0     f- 
+MC117 74   --   EXP_IRQ0_N   INPUT  --                    --            --             0     f- 
+MC118 75   --   EXP_IRQ1_N   INPUT  --                    --            --             0     f- 
+MC119 0         --                  --                    --            --             0     f- 
+MC120 76   --   EXP_WAIT_N   INPUT  --                    --            --             0     f- 
+MC121 0         --                  --                    --            --             0     f- 
+MC122 0         --                  --                    --            --             0     f- 
+MC123 77   on   DEBUG0       Dg-g-  --                    --            --             2     f- 
+MC124 0         --                  --                    slow_sel      --             1     f- 
+MC125 79   on   DEBUG1       Dg-r-  --                    FB_8_vid_sel  --             4     f- 
+MC126 80   on   SPARE0       Dg-r-  --                    FB_8_exp1_sel --             4     f- 
+MC127 0         --                  --                    FB_8_exp0_sel --             1     f- 
+MC128 81   on   SPARE1       C----  --                    FB_8_cf1_sel  --             2     f- 
+MC0   2         AS_N         INPUT  --                    --            --             0     f- 
+MC0   1         SYS_INIT     INPUT  --                    --            --             0     f- 
+MC0   84        RESET_N      INPUT  --                    --            --             0     f- 
+MC0   83        MCLK         INPUT  --                    --            --             0     f- 
 
 Logic Array Block			Macro Cells	I/O Pins	Foldbacks	TotalPT	FanIN		Cascades
-A: MC1	- MC16		5/16(31%)	8/16(50%)	8/16(50%)	23/80(28%)	40/40(100%)	0
-B: MC17	- MC32		5/16(31%)	8/16(50%)	6/16(37%)	19/80(23%)	40/40(100%)	0
-C: MC33	- MC48		15/16(93%)	8/16(50%)	2/16(12%)	47/80(58%)	36/40(90%)	1
-D: MC49	- MC64		16/16(100%)	8/16(50%)	0/16(0%)	47/80(58%)	19/40(47%)	0
-E: MC65	- MC80		16/16(100%)	8/16(50%)	0/16(0%)	41/80(51%)	33/40(82%)	0
-F: MC81	- MC96		11/16(68%)	8/16(50%)	2/16(12%)	1/80(1%)	40/40(100%)	0
-G: MC97	- MC112		6/16(37%)	8/16(50%)	5/16(31%)	0/80(0%)	24/40(60%)	0
-H: MC113- MC128		5/16(31%)	8/16(50%)	5/16(31%)	0/80(0%)	39/40(97%)	0
+A: MC1	- MC16		5/16(31%)	8/16(50%)	7/16(43%)	18/80(22%)	25/40(62%)	0
+B: MC17	- MC32		1/16(6%)	8/16(50%)	7/16(43%)	12/80(15%)	25/40(62%)	0
+C: MC33	- MC48		16/16(100%)	8/16(50%)	2/16(12%)	34/80(42%)	26/40(65%)	0
+D: MC49	- MC64		11/16(68%)	8/16(50%)	0/16(0%)	27/80(33%)	26/40(65%)	0
+E: MC65	- MC80		12/16(75%)	8/16(50%)	0/16(0%)	17/80(21%)	26/40(65%)	0
+F: MC81	- MC96		8/16(50%)	8/16(50%)	2/16(12%)	16/80(20%)	25/40(62%)	0
+G: MC97	- MC112		7/16(43%)	8/16(50%)	5/16(31%)	14/80(17%)	26/40(65%)	0
+H: MC113- MC128		5/16(31%)	8/16(50%)	5/16(31%)	15/80(18%)	25/40(62%)	0
 
 Total dedicated input used:	4/4 	(100%)
 Total I/O pins used		64/64 	(100%)
-Total Macro cells used 		80/128 	(62%)
-Total Flip-Flop used 		18/128 	(14%)
+Total Macro cells used 		65/128 	(50%)
+Total Flip-Flop used 		27/128 	(21%)
 Total Foldback logic used 	28/128 	(21%)
-Total Nodes+FB/MCells 		107/128 	(83%)
-Total cascade used 		1
+Total Nodes+FB/MCells 		93/128 	(72%)
+Total cascade used 		0
 Total input pins 			40
 Total output pins 		28
-Total Pts 				178
+Total Pts 				153
 Creating pla file Z:\home\emaj\git\misa\src\cpld\misa.tt3 with 0 inputs 0 outputs, 0 pins 0 nodes and 0 pterms...
 
-----------------  End fitter
-$Device PLCC84 does not fit 
+----------------  End fitter, Design FITS
+$Device PLCC84 fits; JTAG ON; Secure OFF
 FIT1508 completed in 0.00 seconds

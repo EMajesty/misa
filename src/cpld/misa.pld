@@ -1,0 +1,339 @@
+Name MISA;
+PartNo 001;
+Date 12/18/2026;
+Revision 03;
+Designer MISA;
+Company MISA;
+Assembly None;
+Location U6;
+Device F1508ISPPLCC84;
+
+/* Do not trade away physical pin assignments or shared decode/reset
+   feedback to reduce the nominal macrocell count. Rev02 fit collapsed
+   beat/io_base and exhausted several 40-input LAB routing matrices. */
+PROPERTY ATMEL { preassign = keep };
+PROPERTY ATMEL { soft_buffer = beat, io_base, inc, mapped };
+PROPERTY ATMEL { xor_synthesis = on };
+
+/* Routing candidate, NOT fitted. All physical levels explicit.
+   Pin mapping extracted from pcb/misa.kicad_sch, U6.
+   JTAG pins 14,23,62,71 reserved by ISP device.
+   Disable optional power-down functions on pins 12,45. */
+PIN 1 = SYS_INIT;
+PIN 2 = AS_N;
+PIN 4 = A1;
+PIN 5 = A2;
+PIN 6 = A3;
+PIN 8 = A4;
+PIN 9 = A5;
+PIN 10 = A6;
+PIN 11 = A7;
+PIN 12 = A12;
+PIN 15 = A13;
+PIN 16 = A14;
+PIN 17 = A15;
+PIN 18 = A16;
+PIN 20 = A17;
+PIN 21 = A18;
+PIN 22 = A19;
+PIN 24 = A20;
+PIN 25 = A21;
+PIN 27 = A22;
+PIN 28 = A23;
+PIN 29 = FC0;
+PIN 30 = FC1;
+PIN 31 = FC2;
+PIN 33 = UDS_N;
+PIN 34 = LDS_N;
+PIN 35 = RW_RD;
+PIN 36 = D0;
+PIN 56 = UART_DTACK_N;
+PIN 57 = UART_IRQ_N;
+PIN 64 = CF_IORDY;
+PIN 65 = CF_IRQ;
+PIN 74 = EXP_IRQ0_N;
+PIN 75 = EXP_IRQ1_N;
+PIN 76 = EXP_WAIT_N;
+PIN 83 = MCLK;
+PIN 84 = RESET_N;
+
+PIN 37 = DTACK_N;
+PIN 39 = BERR_N;
+PIN 40 = VPA_N;
+PIN 41 = IPL0_N;
+PIN 44 = IPL1_N;
+PIN 45 = IPL2_N;
+PIN 46 = ROML_CS_N;
+PIN 48 = ROMH_CS_N;
+PIN 49 = ROM_OE_N;
+PIN 50 = RAML_CS_N;
+PIN 51 = RAMH_CS_N;
+PIN 52 = RAM_OE_N;
+PIN 54 = RAM_WE_N;
+PIN 55 = UART_CS_N;
+PIN 58 = CF_CS0_N;
+PIN 60 = CF_CS1_N;
+PIN 61 = CF_RD_N;
+PIN 63 = CF_WR_N;
+PIN 67 = VID_CS_N;
+PIN 68 = IO_RD_N;
+PIN 69 = IO_WR_N;
+PIN 70 = EXP_CS0_N;
+PIN 73 = EXP_CS1_N;
+PIN 77 = DEBUG0;
+PIN 79 = DEBUG1;
+PIN 80 = SPARE0;
+PIN 81 = SPARE1;
+
+PINNODE = ram_visible;
+PINNODE = done;
+PINNODE = fault;
+PINNODE = select_on;
+PINNODE = strobe_on;
+PINNODE = cnt0;
+PINNODE = cnt1;
+PINNODE = cnt2;
+PINNODE = cnt3;
+PINNODE = cnt4;
+PINNODE = cnt5;
+PINNODE = cnt6;
+PINNODE = cnt7;
+PINNODE = uart_ack_meta;
+PINNODE = uart_ack_sync;
+PINNODE = cf_ready_meta;
+PINNODE = cf_ready_sync;
+PINNODE = exp_ready_meta;
+PINNODE = exp_ready_sync;
+PINNODE = uart_req_meta;
+PINNODE = uart_req_sync;
+PINNODE = cf_req_meta;
+PINNODE = cf_req_sync;
+PINNODE = exp0_req_meta;
+PINNODE = exp0_req_sync;
+PINNODE = exp1_req_meta;
+PINNODE = exp1_req_sync;
+
+/* Physical combinatorial feedback nodes: keep the compiler from
+   recursively expanding decode/handshake terms into giant SOPs.
+   These consume macrocells but add no state or pins. */
+PINNODE = beat;
+PINNODE = normal_beat;
+PINNODE = io_base;
+PINNODE = rom_sel;
+PINNODE = ram_sel;
+PINNODE = uart_sel;
+PINNODE = cf0_sel;
+PINNODE = cf1_sel;
+PINNODE = vid_sel;
+PINNODE = exp0_sel;
+PINNODE = exp1_sel;
+PINNODE = sys_sel;
+PINNODE = iack;
+PINNODE = mapped;
+PINNODE = fast_sel;
+PINNODE = cf_sel;
+PINNODE = exp_sel;
+PINNODE = slow_sel;
+PINNODE = maxed;
+PINNODE = inc;
+PINNODE = fast_delay;
+PINNODE = slow_delay;
+PINNODE = uart_delay;
+PINNODE = ready;
+PINNODE = fail;
+
+/* FC 001/101 data, 010/110 program, 111 CPU space.
+   No peripheral selects on program or CPU space cycles. */
+run_bus = !SYS_INIT & RESET_N;
+normal_fc = FC0 $ FC1;
+data_fc = FC0 & !FC1;
+cpu_space = FC0 & FC1 & FC2;
+low_lane = !LDS_N & UDS_N;
+word_lane = !LDS_N & !UDS_N;
+beat = run_bus & !AS_N & (cpu_space # !LDS_N # !UDS_N);
+normal_beat = beat & normal_fc;
+io_beat = normal_beat & data_fc;
+
+/* Reset overlay: permanent ROM at D00000, low SRAM writes always
+   allowed. SYS_INIT only clears ram_visible, not CPU RESET. */
+low_mem = !A23 & !A22 & !A21 & !A20;
+high_rom = A23 & A22 & !A21 & A20;
+rom_sel = normal_beat & RW_RD & (high_rom # (low_mem & !ram_visible));
+ram_sel = normal_beat & low_mem & (!RW_RD # ram_visible);
+
+/* Fully decode upper bits of each 4 KiB page. A8..A11 are
+   not connected to U6; peripheral registers mirror within pages. */
+io_bank = A23 & A22 & A21 & !A20 & !A19 & !A18 & !A17 & !A16;
+io_base = io_beat & io_bank;
+p_uart = io_base & !A15 & !A14 & !A13 & !A12;
+p_cf0  = io_base & !A15 & !A14 & !A13 & A12;
+p_cf1  = io_base & !A15 & !A14 & A13 & !A12;
+p_vid  = io_base & !A15 & !A14 & A13 & A12;
+p_exp0 = io_base & !A15 & A14 & !A13 & !A12;
+p_exp1 = io_base & !A15 & A14 & !A13 & A12;
+p_sys  = io_base & !A15 & A14 & A13 & !A12;
+
+cf_data = !A3 & !A2 & !A1;
+uart_sel = p_uart & low_lane;
+cf0_sel = p_cf0 & ((cf_data & word_lane) # (!cf_data & low_lane));
+cf1_sel = p_cf1 & A3 & A2 & low_lane;
+vid_sel = p_vid & low_lane;
+exp0_sel = p_exp0 & low_lane;
+exp1_sel = p_exp1 & low_lane;
+sys_sel = p_sys & low_lane & !RW_RD & FC2 & !A7 & !A6 & !A5 & !A4 & !A3 & !A2 & !A1;
+
+/* CPU space: IACK level 1..4. Autovector even if source
+   has disappeared; other CPU space cycles terminate with BERR. */
+iack = beat & cpu_space & RW_RD &
+       ((!A3 & (A2 # A1)) # (A3 & !A2 & !A1));
+
+mapped = rom_sel # ram_sel # uart_sel # cf0_sel # cf1_sel #
+         vid_sel # exp0_sel # exp1_sel # sys_sel # iack;
+fast_sel = rom_sel # ram_sel # sys_sel;
+cf_sel = cf0_sel # cf1_sel;
+exp_sel = exp0_sel # exp1_sel;
+slow_sel = cf_sel # vid_sel # exp_sel;
+
+/* Counter saturates at 255. Asynchronous per-beat clear also
+   handles TAS/RMW cycles where AS stays low between strobes.
+   At 16 MHz, slow select starts after 2 rising clocks, strobe after 4, and
+   ack after >=20 counts plus one rising clock. */
+maxed = cnt7 & cnt6 & cnt5 & cnt4 & cnt3 & cnt2 & cnt1 & cnt0;
+inc = beat & !done & !fault & !maxed & !iack;
+select_delay = cnt7 # cnt6 # cnt5 # cnt4 # cnt3 # cnt2 # cnt1 # cnt0;
+
+fast_delay = cnt7 # cnt6 # cnt5 # cnt4 # cnt3 # cnt2 # (cnt1 & cnt0);
+slow_delay = cnt7 # cnt6 # cnt5 # (cnt4 & (cnt3 # cnt2));
+uart_delay = cnt7 # cnt6 # cnt5 # cnt4 # cnt3 # (cnt2 & (cnt1 # cnt0));
+ready = (fast_sel & fast_delay) #
+        (uart_sel & uart_delay & uart_ack_sync) #
+        (slow_delay & (vid_sel # (cf_sel & cf_ready_sync) # (exp_sel & exp_ready_sync)));
+fail = (!mapped & fast_delay) # (maxed & !iack & !ready);
+
+select_on.D = select_on # (beat & select_delay);
+select_on.CK = MCLK;
+select_on.AR = !beat;
+strobe_on.D = strobe_on # (beat & fast_delay);
+strobe_on.CK = MCLK;
+strobe_on.AR = !beat;
+
+done.D = done # (beat & !fault & ready);
+done.CK = MCLK;
+done.AR = !beat;
+fault.D = fault # (beat & !done & !ready & fail);
+fault.CK = MCLK;
+fault.AR = !beat;
+
+ram_visible.D = ram_visible # (sys_sel & !fault & !done & ready & D0);
+ram_visible.CK = MCLK;
+ram_visible.AR = SYS_INIT;
+
+cnt0.D = cnt0 $ (inc);
+cnt0.CK = MCLK;
+cnt0.AR = !beat;
+cnt1.D = cnt1 $ (inc & cnt0);
+cnt1.CK = MCLK;
+cnt1.AR = !beat;
+cnt2.D = cnt2 $ (inc & cnt0 & cnt1);
+cnt2.CK = MCLK;
+cnt2.AR = !beat;
+cnt3.D = cnt3 $ (inc & cnt0 & cnt1 & cnt2);
+cnt3.CK = MCLK;
+cnt3.AR = !beat;
+cnt4.D = cnt4 $ (inc & cnt0 & cnt1 & cnt2 & cnt3);
+cnt4.CK = MCLK;
+cnt4.AR = !beat;
+cnt5.D = cnt5 $ (inc & cnt0 & cnt1 & cnt2 & cnt3 & cnt4);
+cnt5.CK = MCLK;
+cnt5.AR = !beat;
+cnt6.D = cnt6 $ (inc & cnt0 & cnt1 & cnt2 & cnt3 & cnt4 & cnt5);
+cnt6.CK = MCLK;
+cnt6.AR = !beat;
+cnt7.D = cnt7 $ (inc & cnt0 & cnt1 & cnt2 & cnt3 & cnt4 & cnt5 & cnt6);
+cnt7.CK = MCLK;
+cnt7.AR = !beat;
+
+uart_ack_meta.D = !UART_DTACK_N;
+uart_ack_meta.CK = MCLK;
+uart_ack_meta.AR = !run_bus;
+uart_ack_sync.D = uart_ack_meta;
+uart_ack_sync.CK = MCLK;
+uart_ack_sync.AR = !run_bus;
+
+cf_ready_meta.D = CF_IORDY;
+cf_ready_meta.CK = MCLK;
+cf_ready_meta.AR = !run_bus;
+cf_ready_sync.D = cf_ready_meta;
+cf_ready_sync.CK = MCLK;
+cf_ready_sync.AR = !run_bus;
+
+exp_ready_meta.D = EXP_WAIT_N;
+exp_ready_meta.CK = MCLK;
+exp_ready_meta.AR = !run_bus;
+exp_ready_sync.D = exp_ready_meta;
+exp_ready_sync.CK = MCLK;
+exp_ready_sync.AR = !run_bus;
+
+uart_req_meta.D = !UART_IRQ_N;
+uart_req_meta.CK = MCLK;
+uart_req_meta.AR = !run_bus;
+uart_req_sync.D = uart_req_meta;
+uart_req_sync.CK = MCLK;
+uart_req_sync.AR = !run_bus;
+
+cf_req_meta.D = CF_IRQ;
+cf_req_meta.CK = MCLK;
+cf_req_meta.AR = !run_bus;
+cf_req_sync.D = cf_req_meta;
+cf_req_sync.CK = MCLK;
+cf_req_sync.AR = !run_bus;
+
+exp0_req_meta.D = !EXP_IRQ0_N;
+exp0_req_meta.CK = MCLK;
+exp0_req_meta.AR = !run_bus;
+exp0_req_sync.D = exp0_req_meta;
+exp0_req_sync.CK = MCLK;
+exp0_req_sync.AR = !run_bus;
+
+exp1_req_meta.D = !EXP_IRQ1_N;
+exp1_req_meta.CK = MCLK;
+exp1_req_meta.AR = !run_bus;
+exp1_req_sync.D = exp1_req_meta;
+exp1_req_sync.CK = MCLK;
+exp1_req_sync.AR = !run_bus;
+
+/* Selected slave holds data through CPU completion. Both
+   termination outputs are inactive outside the current beat. */
+DTACK_N = !(beat & done & !fault & !iack);
+BERR_N = !(beat & fault & !done & !iack);
+VPA_N = !iack;
+ROML_CS_N = !(rom_sel & !LDS_N & !fault);
+ROMH_CS_N = !(rom_sel & !UDS_N & !fault);
+ROM_OE_N = !(rom_sel & !fault);
+RAML_CS_N = !(ram_sel & !LDS_N & !fault);
+RAMH_CS_N = !(ram_sel & !UDS_N & !fault);
+RAM_OE_N = !(ram_sel & RW_RD & !fault);
+RAM_WE_N = !(ram_sel & !RW_RD & !fault);
+UART_CS_N = !(uart_sel & select_on & !fault);
+CF_CS0_N = !(cf0_sel & select_on & !fault);
+CF_CS1_N = !(cf1_sel & select_on & !fault);
+CF_RD_N = !(cf_sel & RW_RD & strobe_on & !fault);
+CF_WR_N = !(cf_sel & !RW_RD & strobe_on & !fault);
+VID_CS_N = !(vid_sel & select_on & !fault);
+EXP_CS0_N = !(exp0_sel & select_on & !fault);
+EXP_CS1_N = !(exp1_sel & select_on & !fault);
+IO_RD_N = !((vid_sel # exp_sel) & RW_RD & strobe_on & !fault);
+IO_WR_N = !((vid_sel # exp_sel) & !RW_RD & strobe_on & !fault);
+
+/* Active-low binary IPL code. Highest asserted source wins. */
+irq_uart = run_bus & uart_req_sync;
+irq_cf = run_bus & !uart_req_sync & cf_req_sync;
+irq_exp1 = run_bus & !uart_req_sync & !cf_req_sync & exp1_req_sync;
+irq_exp0 = run_bus & !uart_req_sync & !cf_req_sync & !exp1_req_sync & exp0_req_sync;
+IPL2_N = !irq_uart;
+IPL1_N = !(irq_cf # irq_exp1);
+IPL0_N = !(irq_cf # irq_exp0);
+DEBUG0 = ram_visible;
+DEBUG1 = fault;
+SPARE0 = done;
+SPARE1 = slow_sel & !done & !fault;

@@ -1,0 +1,760 @@
+%SIGNAL
+PIN   4 =  A1 
+PIN   5 =  A2 
+PIN   6 =  A3 
+PIN   8 =  A4 
+PIN   9 =  A5 
+PIN  10 =  A6 
+PIN  11 =  A7 
+PIN  12 =  A12 
+PIN  15 =  A13 
+PIN  16 =  A14 
+PIN  17 =  A15 
+PIN  18 =  A16 
+PIN  20 =  A17 
+PIN  21 =  A18 
+PIN  22 =  A19 
+PIN  24 =  A20 
+PIN  25 =  A21 
+PIN  27 =  A22 
+PIN  28 =  A23 
+PIN   2 =  AS_N 
+PIN  39 =  BERR_N 
+PIN  58 =  CF_CS0_N 
+PIN  60 =  CF_CS1_N 
+PIN  64 =  CF_IORDY 
+PIN  65 =  CF_IRQ 
+PIN  61 =  CF_RD_N 
+PIN  63 =  CF_WR_N 
+PIN  36 =  D0 
+PIN  77 =  DEBUG0 
+PIN  79 =  DEBUG1 
+PIN  37 =  DTACK_N 
+PIN  70 =  EXP_CS0_N 
+PIN  73 =  EXP_CS1_N 
+PIN  74 =  EXP_IRQ0_N 
+PIN  75 =  EXP_IRQ1_N 
+PIN  76 =  EXP_WAIT_N 
+PIN  29 =  FC0 
+PIN  30 =  FC1 
+PIN  31 =  FC2 
+PIN  68 =  IO_RD_N 
+PIN  69 =  IO_WR_N 
+PIN  41 =  IPL0_N 
+PIN  44 =  IPL1_N 
+PIN  45 =  IPL2_N 
+PIN  34 =  LDS_N 
+PIN  83 =  MCLK 
+PIN  51 =  RAMH_CS_N 
+PIN  50 =  RAML_CS_N 
+PIN  52 =  RAM_OE_N 
+PIN  54 =  RAM_WE_N 
+PIN  84 =  RESET_N 
+PIN  48 =  ROMH_CS_N 
+PIN  46 =  ROML_CS_N 
+PIN  49 =  ROM_OE_N 
+PIN  35 =  RW_RD 
+PIN  80 =  SPARE0 
+PIN  81 =  SPARE1 
+PIN   1 =  SYS_INIT 
+PIN  55 =  UART_CS_N 
+PIN  56 =  UART_DTACK_N 
+PIN  57 =  UART_IRQ_N 
+PIN  33 =  UDS_N 
+PIN  67 =  VID_CS_N 
+PIN  40 =  VPA_N 
+PIN   0 =  beat 
+PIN   0 =  cf0_sel 
+PIN   0 =  cf1_sel 
+PIN   0 =  cf_ready_meta 
+PIN   0 =  cf_ready_sync 
+PIN   0 =  cf_req_meta 
+PIN   0 =  cf_req_sync 
+PIN   0 =  cf_sel 
+PIN   0 =  cnt0 
+PIN   0 =  cnt1 
+PIN   0 =  cnt2 
+PIN   0 =  cnt3 
+PIN   0 =  cnt4 
+PIN   0 =  cnt5 
+PIN   0 =  cnt6 
+PIN   0 =  cnt7 
+PIN   0 =  done 
+PIN   0 =  exp0_req_meta 
+PIN   0 =  exp0_req_sync 
+PIN   0 =  exp0_sel 
+PIN   0 =  exp1_req_meta 
+PIN   0 =  exp1_req_sync 
+PIN   0 =  exp1_sel 
+PIN   0 =  exp_ready_meta 
+PIN   0 =  exp_ready_sync 
+PIN   0 =  exp_sel 
+PIN   0 =  fail 
+PIN   0 =  fast_delay 
+PIN   0 =  fast_sel 
+PIN   0 =  fault 
+PIN   0 =  iack 
+PIN   0 =  inc 
+PIN   0 =  io_base 
+PIN   0 =  mapped 
+PIN   0 =  maxed 
+PIN   0 =  normal_beat 
+PIN   0 =  ram_sel 
+PIN   0 =  ram_visible 
+PIN   0 =  ready 
+PIN   0 =  rom_sel 
+PIN   0 =  select_on 
+PIN   0 =  slow_delay 
+PIN   0 =  slow_sel 
+PIN   0 =  strobe_on 
+PIN   0 =  sys_sel 
+PIN   0 =  uart_ack_meta 
+PIN   0 =  uart_ack_sync 
+PIN   0 =  uart_delay 
+PIN   0 =  uart_req_meta 
+PIN   0 =  uart_req_sync 
+PIN   0 =  uart_sel 
+PIN   0 =  vid_sel 
+%END
+
+%FIELD
+%END
+
+%EQUATION
+BERR_N =>
+    !beat
+  # !fault
+  # done
+  # iack
+
+CF_CS0_N =>
+    !cf0_sel
+  # !select_on
+  # fault
+
+CF_CS1_N =>
+    !cf1_sel
+  # !select_on
+  # fault
+
+CF_RD_N =>
+    !cf_sel
+  # !RW_RD
+  # !strobe_on
+  # fault
+
+CF_WR_N =>
+    !cf_sel
+  # RW_RD
+  # !strobe_on
+  # fault
+
+DEBUG0 =>
+    ram_visible
+
+DEBUG1 =>
+    fault
+
+DTACK_N =>
+    !beat
+  # !done
+  # fault
+  # iack
+
+EXP_CS0_N =>
+    !exp0_sel
+  # !select_on
+  # fault
+
+EXP_CS1_N =>
+    !exp1_sel
+  # !select_on
+  # fault
+
+IO_RD_N =>
+    !exp_sel & !vid_sel
+  # !RW_RD
+  # !strobe_on
+  # fault
+
+IO_WR_N =>
+    !exp_sel & !vid_sel
+  # RW_RD
+  # !strobe_on
+  # fault
+
+IPL0_N =>
+    uart_req_sync
+  # !cf_req_sync & exp1_req_sync
+  # !cf_req_sync & !exp0_req_sync
+  # SYS_INIT
+  # !RESET_N
+
+IPL1_N =>
+    uart_req_sync
+  # !cf_req_sync & !exp1_req_sync
+  # SYS_INIT
+  # !RESET_N
+
+IPL2_N =>
+    SYS_INIT
+  # !RESET_N
+  # !uart_req_sync
+
+RAMH_CS_N =>
+    !ram_sel
+  # UDS_N
+  # fault
+
+RAML_CS_N =>
+    !ram_sel
+  # LDS_N
+  # fault
+
+RAM_OE_N =>
+    !ram_sel
+  # !RW_RD
+  # fault
+
+RAM_WE_N =>
+    !ram_sel
+  # RW_RD
+  # fault
+
+ROMH_CS_N =>
+    !rom_sel
+  # UDS_N
+  # fault
+
+ROML_CS_N =>
+    !rom_sel
+  # LDS_N
+  # fault
+
+ROM_OE_N =>
+    !rom_sel
+  # fault
+
+SPARE0 =>
+    done
+
+SPARE1 =>
+    !done & !fault & slow_sel
+
+UART_CS_N =>
+    !uart_sel
+  # !select_on
+  # fault
+
+VID_CS_N =>
+    !vid_sel
+  # !select_on
+  # fault
+
+VPA_N =>
+    !iack
+
+beat =>
+    !AS_N & FC0 & FC1 & FC2 & RESET_N & !SYS_INIT
+  # !AS_N & RESET_N & !SYS_INIT & !UDS_N
+  # !AS_N & !LDS_N & RESET_N & !SYS_INIT
+
+cf0_sel =>
+    !A1 & !A2 & !A3 & A12 & !A13 & !A14 & !A15 & !LDS_N & !UDS_N & io_base
+  # A3 & A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base
+  # A1 & A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base
+  # A2 & A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base
+
+cf1_sel =>
+    A2 & A3 & !A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base
+
+cf_data =>
+    !A1 & !A2 & !A3
+
+cf_ready_meta.d  =>
+    CF_IORDY
+
+cf_ready_meta.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+cf_ready_meta.ck  =>
+    MCLK
+
+cf_ready_sync.d  =>
+    cf_ready_meta
+
+cf_ready_sync.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+cf_ready_sync.ck  =>
+    MCLK
+
+cf_req_meta.d  =>
+    CF_IRQ
+
+cf_req_meta.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+cf_req_meta.ck  =>
+    MCLK
+
+cf_req_sync.d  =>
+    cf_req_meta
+
+cf_req_sync.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+cf_req_sync.ck  =>
+    MCLK
+
+cf_sel =>
+    cf0_sel
+  # cf1_sel
+
+cnt0.d  =>
+    cnt0 & !inc
+  # !cnt0 & inc
+
+cnt0.ar  =>
+    !beat
+
+cnt0.ck  =>
+    MCLK
+
+cnt1.d  =>
+    cnt1 & !inc
+  # !cnt0 & cnt1
+  # cnt0 & !cnt1 & inc
+
+cnt1.ar  =>
+    !beat
+
+cnt1.ck  =>
+    MCLK
+
+cnt2.d  =>
+    cnt2 & !inc
+  # !cnt0 & cnt2
+  # !cnt1 & cnt2
+  # cnt0 & cnt1 & !cnt2 & inc
+
+cnt2.ar  =>
+    !beat
+
+cnt2.ck  =>
+    MCLK
+
+cnt3.d  =>
+    cnt3 & !inc
+  # !cnt0 & cnt3
+  # !cnt1 & cnt3
+  # !cnt2 & cnt3
+  # cnt0 & cnt1 & cnt2 & !cnt3 & inc
+
+cnt3.ar  =>
+    !beat
+
+cnt3.ck  =>
+    MCLK
+
+cnt4.d  =>
+    cnt4 & !inc
+  # !cnt0 & cnt4
+  # !cnt1 & cnt4
+  # !cnt2 & cnt4
+  # !cnt3 & cnt4
+  # cnt0 & cnt1 & cnt2 & cnt3 & !cnt4 & inc
+
+cnt4.ar  =>
+    !beat
+
+cnt4.ck  =>
+    MCLK
+
+cnt5.d  =>
+    cnt5 & !inc
+  # !cnt0 & cnt5
+  # !cnt1 & cnt5
+  # !cnt2 & cnt5
+  # !cnt3 & cnt5
+  # !cnt4 & cnt5
+  # cnt0 & cnt1 & cnt2 & cnt3 & cnt4 & !cnt5 & inc
+
+cnt5.ar  =>
+    !beat
+
+cnt5.ck  =>
+    MCLK
+
+cnt6.d  =>
+    cnt6 & !inc
+  # !cnt0 & cnt6
+  # !cnt1 & cnt6
+  # !cnt2 & cnt6
+  # !cnt3 & cnt6
+  # !cnt4 & cnt6
+  # !cnt5 & cnt6
+  # cnt0 & cnt1 & cnt2 & cnt3 & cnt4 & cnt5 & !cnt6 & inc
+
+cnt6.ar  =>
+    !beat
+
+cnt6.ck  =>
+    MCLK
+
+cnt7.d  =>
+    cnt7 & !inc
+  # !cnt0 & cnt7
+  # !cnt1 & cnt7
+  # !cnt2 & cnt7
+  # !cnt3 & cnt7
+  # !cnt4 & cnt7
+  # !cnt5 & cnt7
+  # !cnt6 & cnt7
+  # cnt0 & cnt1 & cnt2 & cnt3 & cnt4 & cnt5 & cnt6 & !cnt7 & inc
+
+cnt7.ar  =>
+    !beat
+
+cnt7.ck  =>
+    MCLK
+
+cpu_space =>
+    FC0 & FC1 & FC2
+
+data_fc =>
+    FC0 & !FC1
+
+done.d  =>
+    done
+  # beat & !fault & ready
+
+done.ar  =>
+    !beat
+
+done.ck  =>
+    MCLK
+
+exp0_req_meta.d  =>
+    !EXP_IRQ0_N
+
+exp0_req_meta.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+exp0_req_meta.ck  =>
+    MCLK
+
+exp0_req_sync.d  =>
+    exp0_req_meta
+
+exp0_req_sync.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+exp0_req_sync.ck  =>
+    MCLK
+
+exp0_sel =>
+    !A12 & !A13 & A14 & !A15 & !LDS_N & UDS_N & io_base
+
+exp1_req_meta.d  =>
+    !EXP_IRQ1_N
+
+exp1_req_meta.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+exp1_req_meta.ck  =>
+    MCLK
+
+exp1_req_sync.d  =>
+    exp1_req_meta
+
+exp1_req_sync.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+exp1_req_sync.ck  =>
+    MCLK
+
+exp1_sel =>
+    A12 & !A13 & A14 & !A15 & !LDS_N & UDS_N & io_base
+
+exp_ready_meta.d  =>
+    EXP_WAIT_N
+
+exp_ready_meta.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+exp_ready_meta.ck  =>
+    MCLK
+
+exp_ready_sync.d  =>
+    exp_ready_meta
+
+exp_ready_sync.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+exp_ready_sync.ck  =>
+    MCLK
+
+exp_sel =>
+    exp0_sel
+  # exp1_sel
+
+fail =>
+    fast_delay & !mapped
+  # !iack & maxed & !ready
+
+fast_delay =>
+    cnt7
+  # cnt6
+  # cnt5
+  # cnt4
+  # cnt3
+  # cnt2
+  # cnt0 & cnt1
+
+fast_sel =>
+    rom_sel
+  # ram_sel
+  # sys_sel
+
+fault.d  =>
+    fault
+  # beat & !done & fail & !ready
+
+fault.ar  =>
+    !beat
+
+fault.ck  =>
+    MCLK
+
+high_rom =>
+    A20 & !A21 & A22 & A23
+
+iack =>
+    !A1 & !A2 & A3 & FC0 & FC1 & FC2 & RW_RD & beat
+  # A1 & !A3 & FC0 & FC1 & FC2 & RW_RD & beat
+  # A2 & !A3 & FC0 & FC1 & FC2 & RW_RD & beat
+
+inc =>
+    beat & !done & !fault & !iack & !maxed
+
+io_bank =>
+    !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23
+
+io_base =>
+    !A16 & !A17 & !A18 & !A19 & !A20 & A21 & A22 & A23 & FC0 & !FC1 & normal_beat
+
+io_beat =>
+    FC0 & !FC1 & normal_beat
+
+irq_cf =>
+    RESET_N & !SYS_INIT & cf_req_sync & !uart_req_sync
+
+irq_exp0 =>
+    RESET_N & !SYS_INIT & !cf_req_sync & exp0_req_sync & !exp1_req_sync & !uart_req_sync
+
+irq_exp1 =>
+    RESET_N & !SYS_INIT & !cf_req_sync & exp1_req_sync & !uart_req_sync
+
+irq_uart =>
+    RESET_N & !SYS_INIT & uart_req_sync
+
+low_lane =>
+    !LDS_N & UDS_N
+
+low_mem =>
+    !A20 & !A21 & !A22 & !A23
+
+mapped =>
+    rom_sel
+  # ram_sel
+  # uart_sel
+  # cf0_sel
+  # cf1_sel
+  # vid_sel
+  # exp0_sel
+  # exp1_sel
+  # sys_sel
+  # iack
+
+maxed =>
+    cnt0 & cnt1 & cnt2 & cnt3 & cnt4 & cnt5 & cnt6 & cnt7
+
+normal_beat =>
+    !FC0 & FC1 & beat
+  # FC0 & !FC1 & beat
+
+normal_fc =>
+    FC0 & !FC1
+  # !FC0 & FC1
+
+p_cf0 =>
+    A12 & !A13 & !A14 & !A15 & io_base
+
+p_cf1 =>
+    !A12 & A13 & !A14 & !A15 & io_base
+
+p_exp0 =>
+    !A12 & !A13 & A14 & !A15 & io_base
+
+p_exp1 =>
+    A12 & !A13 & A14 & !A15 & io_base
+
+p_sys =>
+    !A12 & A13 & A14 & !A15 & io_base
+
+p_uart =>
+    !A12 & !A13 & !A14 & !A15 & io_base
+
+p_vid =>
+    A12 & A13 & !A14 & !A15 & io_base
+
+ram_sel =>
+    !A20 & !A21 & !A22 & !A23 & normal_beat & ram_visible
+  # !A20 & !A21 & !A22 & !A23 & !RW_RD & normal_beat
+
+ram_visible.d  =>
+    ram_visible
+  # D0 & !done & !fault & ready & sys_sel
+
+ram_visible.ar  =>
+    SYS_INIT
+
+ram_visible.ck  =>
+    MCLK
+
+ready =>
+    fast_delay & fast_sel
+  # uart_ack_sync & uart_delay & uart_sel
+  # slow_delay & vid_sel
+  # exp_ready_sync & exp_sel & slow_delay
+  # cf_ready_sync & cf_sel & slow_delay
+
+rom_sel =>
+    A20 & !A21 & A22 & A23 & RW_RD & normal_beat
+  # !A20 & !A21 & !A22 & !A23 & RW_RD & normal_beat & !ram_visible
+
+run_bus =>
+    RESET_N & !SYS_INIT
+
+select_delay =>
+    cnt7
+  # cnt6
+  # cnt5
+  # cnt4
+  # cnt3
+  # cnt2
+  # cnt1
+  # cnt0
+
+select_on.d  =>
+    select_on
+  # beat & cnt7
+  # beat & cnt6
+  # beat & cnt5
+  # beat & cnt4
+  # beat & cnt3
+  # beat & cnt2
+  # beat & cnt1
+  # beat & cnt0
+
+select_on.ar  =>
+    !beat
+
+select_on.ck  =>
+    MCLK
+
+slow_delay =>
+    cnt7
+  # cnt6
+  # cnt5
+  # cnt3 & cnt4
+  # cnt2 & cnt4
+
+slow_sel =>
+    cf_sel
+  # vid_sel
+  # exp_sel
+
+strobe_on.d  =>
+    strobe_on
+  # beat & fast_delay
+
+strobe_on.ar  =>
+    !beat
+
+strobe_on.ck  =>
+    MCLK
+
+sys_sel =>
+    !A1 & !A2 & !A3 & !A4 & !A5 & !A6 & !A7 & !A12 & A13 & A14 & !A15 & FC2 & !LDS_N & !RW_RD & UDS_N & io_base
+
+uart_ack_meta.d  =>
+    !UART_DTACK_N
+
+uart_ack_meta.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+uart_ack_meta.ck  =>
+    MCLK
+
+uart_ack_sync.d  =>
+    uart_ack_meta
+
+uart_ack_sync.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+uart_ack_sync.ck  =>
+    MCLK
+
+uart_delay =>
+    cnt7
+  # cnt6
+  # cnt5
+  # cnt4
+  # cnt3
+  # cnt1 & cnt2
+  # cnt0 & cnt2
+
+uart_req_meta.d  =>
+    !UART_IRQ_N
+
+uart_req_meta.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+uart_req_meta.ck  =>
+    MCLK
+
+uart_req_sync.d  =>
+    uart_req_meta
+
+uart_req_sync.ar  =>
+    SYS_INIT
+  # !RESET_N
+
+uart_req_sync.ck  =>
+    MCLK
+
+uart_sel =>
+    !A12 & !A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base
+
+vid_sel =>
+    A12 & A13 & !A14 & !A15 & !LDS_N & UDS_N & io_base
+
+word_lane =>
+    !LDS_N & !UDS_N
+
+%END
