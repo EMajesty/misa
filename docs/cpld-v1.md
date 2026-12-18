@@ -1,6 +1,6 @@
 # MISA CPLD v1 routing candidate
 
-Status: revision 04 (dual DUART) passes equation-level tests; **vendor compile, fit and timing are pending.** Revision 03 fitted successfully on the OLD pinout only. Do not program its JEDEC on the new schematic or freeze routing until revision 04 fits. This is a proposed replacement for the legacy `src/cpld/test.v`, not a claim that the current monitor/emu already uses this map.
+Status: revision 04 (dual DUART) passes equation-level tests and vendor compile/fit; all application pin assignments are verified. **Electrical timing is not signed off.** CPLD pin allocation is cleared for placement and routing. Revision 03 fitted successfully on the OLD pinout only; do not program its JEDEC on the new schematic. This is a proposed replacement for the legacy `src/cpld/test.v`, not a claim that the current monitor/emu already uses this map.
 
 Schematic baseline: main commit `7834580ea714ae44392c772c5df3c8b66b00172e`, U6 ATF1508AS-10JU84. No schematic or PCB files changed by CPLD revision 04.
 
@@ -102,17 +102,33 @@ The new U6 pinout differs materially from revision 03. All CPU, memory, power, c
 | 80 | DEBUG0 | Output |
 | 81 | DEBUG1 | Output |
 
-Preserve revision 03 fitter properties. Revision 04 adds a physical decode feedback node and two clocked synchronizer registers for UART1; removes the two spare outputs and retains one shared IRQ synchronizer. Expected register count is 29, not a measured fit result. Actual placement and LAB fan-in must be verified.
+Preserve revision 03 fitter properties. Revision 04 adds a physical decode feedback node and two clocked synchronizer registers for UART1; removes the two spare outputs and retains one shared IRQ synchronizer. The measured fit uses 29 registers; see the evidence below.
 
-The committed revision 03 reports and JEDEC are historical evidence only (Git commit `cfcb668a86a9a3ce2d49d46f89dd19d97e37decf`). **Do not program the old JEDEC.** The current `misa.pld` is a copy of the canonical `misa_glue.pld` for the existing WinCUPL project. Rebuild before using any generated outputs; ensure the new fitter report identifies revision 04 and all physical pin assignments above.
+Revision 03 reports and JEDEC are historical evidence only (Git commit `cfcb668a86a9a3ce2d49d46f89dd19d97e37decf`). **Do not program the old JEDEC.** The current `misa.pld` is a byte-identical copy of `misa_glue.pld` for the existing WinCUPL project. The current generated files are from the revision 04 fit below. Rebuild and re-audit after source or pinout changes.
+
+## Successful fit evidence (revision 04)
+
+WinCUPL II / ATF1508 fitter 1918, 2026-12-18 13:26:19. The committed `misa.pld` and `misa_glue.pld` share Git blob `62b5085a92a9fc9c16e9d11a57ff194fb4351f00`. Fitter report blob `b31ed0cf248443b4a1a77913f159ffe9c8a51721` ends in Design FITS, PLCC84, JTAG ON, Secure OFF. The pin and IO reports match all 64 application signal assignments and directions (38 inputs, 26 outputs). The four JTAG pins are reserved. MCLK and SYS_INIT use pins 83 and 1, all 29 registers use global clock, overlay uses global reset, power-down functions off. Shared feedback nodes beat, io_base, inc and mapped are retained; the fitted ready equation qualifies each independently synchronized DUART acknowledgment by its own address decode. The JEDEC blob `1faba74c4e977e9f0abbd979115d5d4de0b4fbeb` declares 74,136 fuses, computed fuse checksum matches 2D3F. All 12 equation test groups pass.
+
+| Resource | Rev. 03 | Rev. 04 | Capacity |
+|---|---:|---:|---:|
+| Macrocells | 65 | 67 | 128 |
+| Flip-flops | 27 | 29 | 128 |
+| Foldback nodes | 28 | 23 | 128 |
+| Combined nodes/foldbacks (fitter reported) | 93 | 89 | 128 |
+| Product terms | 153 | 154 | 640 |
+| Max LAB fan-in | 26 | 35 | 40 |
+| Application signal pins | 64 | 64 | 64 |
+
+LAB C remains full (16/16 macrocells); LAB H uses 35/40 fan-in. One cascade is used. No dedicated timing report was supplied, so this is routing feasibility, not proof of electrical timing or hardware operation. Keep 4/8/16 MHz clock options, JTAG and debug access; review timing and bring up at 4 MHz before increasing frequency.
 
 ## Vendor compile / routing gate
 
 Install Microchip WinCUPL II (or legacy WinCUPL with ATF15xx fitter) from https://www.microchip.com/en-us/development-tool/WinCUPL . Open `src/cpld/misa_glue.pld` and perform device-dependent compile for F1508ISPPLCC84. Do not select automatic pin assignment for physical pins. Check actual fitter speed grade and enable ISP; ensure power-down disabled. Retain generated compiler/fitter report, pinout, timing report and JEDEC as build evidence (do not program an unreviewed JEDEC into hardware).
 
 Routing readiness / outstanding verification:
-1. **Pending for revision 04 (completed for old revision 03):** successful device-dependent compile and fit; check macrocells, product terms, logic block/routing utilization, explicit pin directions/numbers and JTAG retention.
-2. **Pending for revision 04 (allocation verified for old revision 03):** verify all registers clock from MPUCLOCK GCLK1, SYS_INIT clear behavior, and no global OE or power-down unintentionally uses AS/RESET or A12/IPL2. Check asynchronous clear recovery/removal, output default levels and no unexpectedly reassigned pins.
+1. **Completed for revision 04:** successful device-dependent compile and fit; check macrocells, product terms, logic block/routing utilization, explicit pin directions/numbers and JTAG retention.
+2. **Allocation verified for revision 04 (electrical timing pending):** verify all registers clock from MPUCLOCK GCLK1, SYS_INIT clear behavior, and no global OE or power-down unintentionally uses AS/RESET or A12/IPL2. Check asynchronous clear recovery/removal, output default levels and no unexpectedly reassigned pins.
 3. **Pending:** review worst-case paths at 16 MHz: CPU strobe/FC/address to the selects; SRAM/flash read data to CPU sampling; synchronized ready to DTACK/BERR; VPA assertion and release; SRAM write data setup/hold; CF/LCD select/strobe setup, hold, recovery and total cycle; DUART handshake. Review data strobe skew on invalid word I/O accesses and reset transitions. Need post-fit delay information plus peripheral data-sheet timing and CPU board loading estimates; logic simulation alone is insufficient.
 4. If fitter cannot use all the existing assignments or a peripheral needs an additional signal, revise schematic before routing. Try reducing/commoning product terms and moving state to buried macrocells before moving physical pins. Repeat the functional tests after any changes.
 
