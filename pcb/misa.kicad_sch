@@ -37558,7 +37558,7 @@
 				)
 			)
 		)
-		(property "Value" "UART1"
+		(property "Value" "UART3"
 			(at 320.04 297.18 0)
 			(effects
 				(font
@@ -39247,7 +39247,7 @@
 				)
 			)
 		)
-		(property "Value" "U1_RX"
+		(property "Value" "RX1"
 			(at 425.196 200.66 0)
 			(effects
 				(font
@@ -43602,7 +43602,7 @@
 				)
 			)
 		)
-		(property "Value" "UART_AUX"
+		(property "Value" "UART1_AUX"
 			(at 392.43 294.64 0)
 			(effects
 				(font
@@ -43901,7 +43901,7 @@
 				)
 			)
 		)
-		(property "Value" "U1_TX"
+		(property "Value" "TX1"
 			(at 417.576 200.66 0)
 			(effects
 				(font
@@ -45499,138 +45499,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 368.3 116.84 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "4b97e202-bc88-4b3c-a298-162229da24e6")
-		(property "Reference" "#PWR0190"
-			(at 368.3 123.19 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 368.3 121.92 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 368.3 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 368.3 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 368.3 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "12eed6c3-4b76-4fcf-98e2-8e23f9f64c88")
-		)
-		(instances
-			(project "misa"
-				(path "/955ca92a-cd7e-40bb-8bd1-6bb72f67c183"
-					(reference "#PWR0190")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 444.5 69.85 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "4cc4ed64-dc7e-4af7-808a-0255ae2808a8")
-		(property "Reference" "#PWR0194"
-			(at 444.5 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 444.5 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 444.5 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 444.5 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 444.5 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a23eca39-b51a-434d-a4da-157a3de1ef37")
-		)
-		(instances
-			(project "misa"
-				(path "/955ca92a-cd7e-40bb-8bd1-6bb72f67c183"
-					(reference "#PWR0194")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Power_Supervisor:MAX811LEUS-T")
 		(at 52.07 361.95 0)
 		(unit 1)
@@ -46331,7 +46199,7 @@
 				)
 			)
 		)
-		(property "Value" "U0_TX"
+		(property "Value" "TX0"
 			(at 234.696 200.66 0)
 			(effects
 				(font
@@ -51840,7 +51708,7 @@
 				)
 			)
 		)
-		(property "Value" "U0_RX"
+		(property "Value" "RX0"
 			(at 242.316 200.66 0)
 			(effects
 				(font
@@ -55119,7 +54987,7 @@
 				)
 			)
 		)
-		(property "Value" "UART2"
+		(property "Value" "UART4"
 			(at 356.87 297.18 0)
 			(effects
 				(font
@@ -57951,71 +57819,6 @@
 			(project "misa"
 				(path "/955ca92a-cd7e-40bb-8bd1-6bb72f67c183"
 					(reference "C18")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 444.5 69.85 0)
-		(mirror y)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "b567c293-b2a0-46fd-82a9-9e8653d59fe1")
-		(property "Reference" "TP30"
-			(at 444.754 62.23 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 444.754 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Bridge_Pitch2.54mm_Drill1.0mm"
-			(at 439.42 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 439.42 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "test point"
-			(at 444.5 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "b7cb530b-9c1d-4580-9ce7-f4bc53fb68b1")
-		)
-		(instances
-			(project "misa"
-				(path "/955ca92a-cd7e-40bb-8bd1-6bb72f67c183"
-					(reference "TP30")
 					(unit 1)
 				)
 			)
@@ -61821,7 +61624,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+		(property "Footprint" "majestic:SOIC-8_3.9x4.9mm_P1.27mm"
 			(at 283.21 58.42 0)
 			(effects
 				(font
@@ -63325,7 +63128,7 @@
 				)
 			)
 		)
-		(property "Value" "UART_AUX"
+		(property "Value" "UART0_AUX"
 			(at 209.55 294.64 0)
 			(effects
 				(font
@@ -67703,71 +67506,6 @@
 			(project "misa"
 				(path "/955ca92a-cd7e-40bb-8bd1-6bb72f67c183"
 					(reference "#PWR087")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 368.3 116.84 0)
-		(mirror y)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "fe22d3a1-5fac-4c24-a838-eb89cf7de6f1")
-		(property "Reference" "TP26"
-			(at 368.554 109.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 368.554 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Bridge_Pitch2.54mm_Drill1.0mm"
-			(at 363.22 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 363.22 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "test point"
-			(at 368.3 116.84 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "06412884-38e8-4733-adf5-31c2d9b4a693")
-		)
-		(instances
-			(project "misa"
-				(path "/955ca92a-cd7e-40bb-8bd1-6bb72f67c183"
-					(reference "TP26")
 					(unit 1)
 				)
 			)
