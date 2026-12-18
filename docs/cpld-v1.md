@@ -49,6 +49,10 @@ python3 src/cpld/test_equations.py -v
 
 This evaluates the actual source equations with ideal zero-delay logic and simultaneous edge updates. Tests: all 4096 page bases, assigned pins, boot shadow and remap, byte/word rules, wait and timeout, sticky termination, RMW, all interrupt priority combinations and IACK, invalid cycles, reset abort. This is **not** a WinCUPL compile, JEDEC generator, fitter, real timing analysis, or electrical validation.
 
+## Compiler decomposition (revision 02)
+
+The initial CUPL compile spent over an hour at full CPU utilization even with M1 minimization. Declare 25 shared combinatorial decode/handshake expressions as physical PINNODE feedback nodes to constrain SOP expansion. This preserves the equation semantics and pin assignments, but consumes buried macrocell/routing resources and may change propagation delays. This is a compilation workaround candidate, not a measured fit result. If M1 still stalls, try M0 (no minimization) to isolate compiler optimization from fitting; preserve the console/log and generated PLA if available.
+
 ## Vendor compile / routing gate
 
 Install Microchip WinCUPL II (or legacy WinCUPL with ATF15xx fitter) from https://www.microchip.com/en-us/development-tool/WinCUPL . Open `src/cpld/misa_glue.pld` and perform device-dependent compile for F1508ISPPLCC84. Do not select automatic pin assignment for physical pins. Check actual fitter speed grade and enable ISP; ensure power-down disabled. Retain generated compiler/fitter report, pinout, timing report and JEDEC as build evidence (do not program an unreviewed JEDEC into hardware).

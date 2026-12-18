@@ -29,18 +29,23 @@ class Logic:
         self.eq = {}
         self.pinmap = {}
         self.state = {}
+        self.nodes = set()
         for statement in src.split(";"):
             statement = statement.strip()
             if m := re.fullmatch(r"PIN\s+(\d+)\s*=\s*(\w+)", statement):
                 self.pinmap[int(m[1])] = m[2]
             elif m := re.fullmatch(r"PINNODE\s*=\s*(\w+)", statement):
-                self.state[m[1]] = False
+                self.nodes.add(m[1])
             elif m := re.fullmatch(r"([\w.]+)\s*=\s*(.*)", statement, re.S):
                 key, expr = m.groups()
                 for old, new in (("!", " not "), ("&", " and "),
                                  ("#", " or "), ("$", " != ")):
                     expr = expr.replace(old, new)
                 self.eq[key] = compile(" ".join(expr.split()), key, "eval")
+        # Combinatorial PINNODEs are physical feedback nodes, not state.
+        self.state = {node: False for node in self.nodes
+                      if f"{node}.D" in self.eq}
+        assert self.nodes == set(self.state) | (self.nodes & self.eq.keys())
         self.inputs = {name: False for name in self.pinmap.values()
                        if name not in self.eq}
         self.inputs.update(AS_N=True, LDS_N=True, UDS_N=True, RESET_N=True,

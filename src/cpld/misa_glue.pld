@@ -1,7 +1,7 @@
 Name MISA;
 PartNo 001;
 Date 12/18/2026;
-Revision 01;
+Revision 02;
 Designer MISA;
 Company MISA;
 Assembly None;
@@ -105,6 +105,35 @@ PINNODE = exp0_req_meta;
 PINNODE = exp0_req_sync;
 PINNODE = exp1_req_meta;
 PINNODE = exp1_req_sync;
+
+/* Physical combinatorial feedback nodes: keep the compiler from
+   recursively expanding decode/handshake terms into giant SOPs.
+   These consume macrocells but add no state or pins. */
+PINNODE = beat;
+PINNODE = normal_beat;
+PINNODE = io_base;
+PINNODE = rom_sel;
+PINNODE = ram_sel;
+PINNODE = uart_sel;
+PINNODE = cf0_sel;
+PINNODE = cf1_sel;
+PINNODE = vid_sel;
+PINNODE = exp0_sel;
+PINNODE = exp1_sel;
+PINNODE = sys_sel;
+PINNODE = iack;
+PINNODE = mapped;
+PINNODE = fast_sel;
+PINNODE = cf_sel;
+PINNODE = exp_sel;
+PINNODE = slow_sel;
+PINNODE = maxed;
+PINNODE = inc;
+PINNODE = fast_delay;
+PINNODE = slow_delay;
+PINNODE = uart_delay;
+PINNODE = ready;
+PINNODE = fail;
 
 /* FC 001/101 data, 010/110 program, 111 CPU space.
    No peripheral selects on program or CPU space cycles. */
