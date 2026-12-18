@@ -1,7 +1,7 @@
 Name MISA;
 PartNo 001;
 Date 12/18/2026;
-Revision 03;
+Revision 04;
 Designer MISA;
 Company MISA;
 Assembly None;
@@ -47,13 +47,14 @@ PIN 33 = UDS_N;
 PIN 34 = LDS_N;
 PIN 35 = RW_RD;
 PIN 36 = D0;
-PIN 56 = UART_DTACK_N;
-PIN 57 = UART_IRQ_N;
-PIN 64 = CF_IORDY;
-PIN 65 = CF_IRQ;
-PIN 74 = EXP_IRQ0_N;
-PIN 75 = EXP_IRQ1_N;
-PIN 76 = EXP_WAIT_N;
+PIN 56 = UART0_DTACK_N;
+PIN 58 = UART1_DTACK_N;
+PIN 60 = UART_IRQ_N;
+PIN 67 = CF_IORDY;
+PIN 68 = CF_IRQ;
+PIN 76 = EXP_IRQ0_N;
+PIN 77 = EXP_IRQ1_N;
+PIN 79 = EXP_WAIT_N;
 PIN 83 = MCLK;
 PIN 84 = RESET_N;
 
@@ -70,20 +71,19 @@ PIN 50 = RAML_CS_N;
 PIN 51 = RAMH_CS_N;
 PIN 52 = RAM_OE_N;
 PIN 54 = RAM_WE_N;
-PIN 55 = UART_CS_N;
-PIN 58 = CF_CS0_N;
-PIN 60 = CF_CS1_N;
-PIN 61 = CF_RD_N;
-PIN 63 = CF_WR_N;
-PIN 67 = VID_CS_N;
-PIN 68 = IO_RD_N;
-PIN 69 = IO_WR_N;
-PIN 70 = EXP_CS0_N;
-PIN 73 = EXP_CS1_N;
-PIN 77 = DEBUG0;
-PIN 79 = DEBUG1;
-PIN 80 = SPARE0;
-PIN 81 = SPARE1;
+PIN 55 = UART0_CS_N;
+PIN 57 = UART1_CS_N;
+PIN 61 = CF_CS0_N;
+PIN 63 = CF_CS1_N;
+PIN 64 = CF_RD_N;
+PIN 65 = CF_WR_N;
+PIN 69 = VID_CS_N;
+PIN 70 = IO_RD_N;
+PIN 73 = IO_WR_N;
+PIN 74 = EXP_CS0_N;
+PIN 75 = EXP_CS1_N;
+PIN 80 = DEBUG0;
+PIN 81 = DEBUG1;
 
 PINNODE = ram_visible;
 PINNODE = done;
@@ -98,8 +98,10 @@ PINNODE = cnt4;
 PINNODE = cnt5;
 PINNODE = cnt6;
 PINNODE = cnt7;
-PINNODE = uart_ack_meta;
-PINNODE = uart_ack_sync;
+PINNODE = uart0_ack_meta;
+PINNODE = uart0_ack_sync;
+PINNODE = uart1_ack_meta;
+PINNODE = uart1_ack_sync;
 PINNODE = cf_ready_meta;
 PINNODE = cf_ready_sync;
 PINNODE = exp_ready_meta;
@@ -121,7 +123,8 @@ PINNODE = normal_beat;
 PINNODE = io_base;
 PINNODE = rom_sel;
 PINNODE = ram_sel;
-PINNODE = uart_sel;
+PINNODE = uart0_sel;
+PINNODE = uart1_sel;
 PINNODE = cf0_sel;
 PINNODE = cf1_sel;
 PINNODE = vid_sel;
@@ -165,16 +168,18 @@ ram_sel = normal_beat & low_mem & (!RW_RD # ram_visible);
    not connected to U6; peripheral registers mirror within pages. */
 io_bank = A23 & A22 & A21 & !A20 & !A19 & !A18 & !A17 & !A16;
 io_base = io_beat & io_bank;
-p_uart = io_base & !A15 & !A14 & !A13 & !A12;
+p_uart0 = io_base & !A15 & !A14 & !A13 & !A12;
 p_cf0  = io_base & !A15 & !A14 & !A13 & A12;
 p_cf1  = io_base & !A15 & !A14 & A13 & !A12;
 p_vid  = io_base & !A15 & !A14 & A13 & A12;
 p_exp0 = io_base & !A15 & A14 & !A13 & !A12;
 p_exp1 = io_base & !A15 & A14 & !A13 & A12;
 p_sys  = io_base & !A15 & A14 & A13 & !A12;
+p_uart1 = io_base & !A15 & A14 & A13 & A12;
 
 cf_data = !A3 & !A2 & !A1;
-uart_sel = p_uart & low_lane;
+uart0_sel = p_uart0 & low_lane;
+uart1_sel = p_uart1 & low_lane;
 cf0_sel = p_cf0 & ((cf_data & word_lane) # (!cf_data & low_lane));
 cf1_sel = p_cf1 & A3 & A2 & low_lane;
 vid_sel = p_vid & low_lane;
@@ -187,7 +192,7 @@ sys_sel = p_sys & low_lane & !RW_RD & FC2 & !A7 & !A6 & !A5 & !A4 & !A3 & !A2 & 
 iack = beat & cpu_space & RW_RD &
        ((!A3 & (A2 # A1)) # (A3 & !A2 & !A1));
 
-mapped = rom_sel # ram_sel # uart_sel # cf0_sel # cf1_sel #
+mapped = rom_sel # ram_sel # uart0_sel # uart1_sel # cf0_sel # cf1_sel #
          vid_sel # exp0_sel # exp1_sel # sys_sel # iack;
 fast_sel = rom_sel # ram_sel # sys_sel;
 cf_sel = cf0_sel # cf1_sel;
@@ -206,7 +211,8 @@ fast_delay = cnt7 # cnt6 # cnt5 # cnt4 # cnt3 # cnt2 # (cnt1 & cnt0);
 slow_delay = cnt7 # cnt6 # cnt5 # (cnt4 & (cnt3 # cnt2));
 uart_delay = cnt7 # cnt6 # cnt5 # cnt4 # cnt3 # (cnt2 & (cnt1 # cnt0));
 ready = (fast_sel & fast_delay) #
-        (uart_sel & uart_delay & uart_ack_sync) #
+        (uart_delay & ((uart0_sel & uart0_ack_sync) #
+                       (uart1_sel & uart1_ack_sync))) #
         (slow_delay & (vid_sel # (cf_sel & cf_ready_sync) # (exp_sel & exp_ready_sync)));
 fail = (!mapped & fast_delay) # (maxed & !iack & !ready);
 
@@ -253,12 +259,20 @@ cnt7.D = cnt7 $ (inc & cnt0 & cnt1 & cnt2 & cnt3 & cnt4 & cnt5 & cnt6);
 cnt7.CK = MCLK;
 cnt7.AR = !beat;
 
-uart_ack_meta.D = !UART_DTACK_N;
-uart_ack_meta.CK = MCLK;
-uart_ack_meta.AR = !run_bus;
-uart_ack_sync.D = uart_ack_meta;
-uart_ack_sync.CK = MCLK;
-uart_ack_sync.AR = !run_bus;
+uart0_ack_meta.D = !UART0_DTACK_N;
+uart0_ack_meta.CK = MCLK;
+uart0_ack_meta.AR = !run_bus;
+uart0_ack_sync.D = uart0_ack_meta;
+uart0_ack_sync.CK = MCLK;
+uart0_ack_sync.AR = !run_bus;
+
+/* Independent handshakes: an unselected DUART cannot acknowledge a beat. */
+uart1_ack_meta.D = !UART1_DTACK_N;
+uart1_ack_meta.CK = MCLK;
+uart1_ack_meta.AR = !run_bus;
+uart1_ack_sync.D = uart1_ack_meta;
+uart1_ack_sync.CK = MCLK;
+uart1_ack_sync.AR = !run_bus;
 
 cf_ready_meta.D = CF_IORDY;
 cf_ready_meta.CK = MCLK;
@@ -314,7 +328,8 @@ RAML_CS_N = !(ram_sel & !LDS_N & !fault);
 RAMH_CS_N = !(ram_sel & !UDS_N & !fault);
 RAM_OE_N = !(ram_sel & RW_RD & !fault);
 RAM_WE_N = !(ram_sel & !RW_RD & !fault);
-UART_CS_N = !(uart_sel & select_on & !fault);
+UART0_CS_N = !(uart0_sel & select_on & !fault);
+UART1_CS_N = !(uart1_sel & select_on & !fault);
 CF_CS0_N = !(cf0_sel & select_on & !fault);
 CF_CS1_N = !(cf1_sel & select_on & !fault);
 CF_RD_N = !(cf_sel & RW_RD & strobe_on & !fault);
@@ -335,5 +350,3 @@ IPL1_N = !(irq_cf # irq_exp1);
 IPL0_N = !(irq_cf # irq_exp0);
 DEBUG0 = ram_visible;
 DEBUG1 = fault;
-SPARE0 = done;
-SPARE1 = slow_sel & !done & !fault;
