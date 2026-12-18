@@ -1,6 +1,6 @@
 # MISA CPLD v1 routing candidate
 
-Status: equation-level functional tests pass; **not compiled/fitted/timing-signed-off**. Do not freeze PCB routing until the vendor fit and pin report are reviewed. This design is a proposed replacement for the legacy `src/cpld/test.v`, not a claim that the current monitor/emu already uses this map.
+Status: revision 03 compiled and fitted successfully; application pin allocation reviewed. **Electrical timing is not signed off.** The CPLD connectivity may be frozen for placement/routing with conservative clock bring-up and timing validation still required before full-speed operation. This design is a proposed replacement for the legacy `src/cpld/test.v`, not a claim that the current monitor/emu already uses this map.
 
 Schematic baseline: main commit `c8d520d97cf852ef52422910cdf2d1c93803818e`, U6 ATF1508AS-10JU84. No schematic or PCB files changed.
 
@@ -57,14 +57,30 @@ The initial CUPL compile spent over an hour at full CPU utilization even with M1
 
 The revision 02 fitter report (`misa.fit`, 2026-12-18) reaches placement with 80/128 macrocells shown in the incomplete allocation. LABs A/B/F reach 40/40 fan-in; the report also creates twelve separate asynchronous reset patch nodes after collapsing the shared `beat` signal. The fitted equations inline the upper address decode rather than retaining `io_base`. Revision 03 sets Microchip fitter PROPERTY options: keep physical pin preassignments, preserve shared `beat`, `io_base`, `inc`, and `mapped` feedback using `soft_buffer`, and enable hardware XOR synthesis for the counter. Verify options and retained feedback in the next report. No logical equations or pin declarations changed. The previous report is evidence of a failed fit, not a valid build.
 
+## Successful fit evidence (revision 03)
+
+WinCUPL II / ATF1508 fitter 1918, 2026-12-18 12:14:16. The committed `misa.pld` and `misa_glue.pld` have identical Git blob IDs. `misa.fit` ends in Design FITS, PLCC84, JTAG ON, Secure OFF. The pin report and I/O report retain all 64 application signal pin numbers (37 inputs, 27 outputs), with JTAG at 14/23/62/71; the fitter confirms MCLK at pin 83, SYS_INIT at pin 1, all 27 registers use global clock, overlay uses global reset, power-down functions off. No repeated per-beat AR patches remain. The JEDEC declares 74,136 fuses, its computed fuse checksum matches C1E49.
+
+| Resource | Used | Capacity |
+|---|---:|---:|
+| Macrocells | 65 | 128 |
+| Flip-flops | 27 | 128 |
+| Foldback nodes | 28 | 128 |
+| Combined nodes/foldbacks | 93 | 128 |
+| Product terms | 153 | 640 |
+| Max LAB fan-in | 26 | 40 |
+| Application signal pins | 64 | 64 |
+
+LAB C uses 16/16 macrocells, so aggregate spare capacity is not a guarantee of any future fit. No dedicated timing report was supplied. This is placement/routing feasibility evidence for the frozen pinout, not proof of electrical timing or hardware operation; retain the 4/8/16 MHz clock options, all debug and JTAG access. Re-run fit after any CPLD changes.
+
 ## Vendor compile / routing gate
 
 Install Microchip WinCUPL II (or legacy WinCUPL with ATF15xx fitter) from https://www.microchip.com/en-us/development-tool/WinCUPL . Open `src/cpld/misa_glue.pld` and perform device-dependent compile for F1508ISPPLCC84. Do not select automatic pin assignment for physical pins. Check actual fitter speed grade and enable ISP; ensure power-down disabled. Retain generated compiler/fitter report, pinout, timing report and JEDEC as build evidence (do not program an unreviewed JEDEC into hardware).
 
-Before routing:
-1. Successful device-dependent compile and fit; check macrocells, product terms, logic block/routing utilization, explicit pin directions/numbers and JTAG retention.
-2. Verify all registers clock from MPUCLOCK GCLK1, SYS_INIT clear behavior, and no global OE or power-down unintentionally uses AS/RESET or A12/IPL2. Check asynchronous clear recovery/removal, output default levels and no unexpectedly reassigned pins.
-3. Review worst-case paths at 16 MHz: CPU strobe/FC/address to the selects; SRAM/flash read data to CPU sampling; synchronized ready to DTACK/BERR; VPA assertion and release; SRAM write data setup/hold; CF/LCD select/strobe setup, hold, recovery and total cycle; DUART handshake. Review data strobe skew on invalid word I/O accesses and reset transitions. Need post-fit delay information plus peripheral data-sheet timing and CPU board loading estimates; logic simulation alone is insufficient.
+Routing readiness / outstanding verification:
+1. **Completed for revision 03:** successful device-dependent compile and fit; check macrocells, product terms, logic block/routing utilization, explicit pin directions/numbers and JTAG retention.
+2. **Allocation verified for revision 03:** verify all registers clock from MPUCLOCK GCLK1, SYS_INIT clear behavior, and no global OE or power-down unintentionally uses AS/RESET or A12/IPL2. Check asynchronous clear recovery/removal, output default levels and no unexpectedly reassigned pins.
+3. **Pending:** review worst-case paths at 16 MHz: CPU strobe/FC/address to the selects; SRAM/flash read data to CPU sampling; synchronized ready to DTACK/BERR; VPA assertion and release; SRAM write data setup/hold; CF/LCD select/strobe setup, hold, recovery and total cycle; DUART handshake. Review data strobe skew on invalid word I/O accesses and reset transitions. Need post-fit delay information plus peripheral data-sheet timing and CPU board loading estimates; logic simulation alone is insufficient.
 4. If fitter cannot use all the existing assignments or a peripheral needs an additional signal, revise schematic before routing. Try reducing/commoning product terms and moving state to buried macrocells before moving physical pins. Repeat the functional tests after any changes.
 
 After routing/fabrication: validate at 4 MHz, then 8/16 MHz, with a scope/logic analyzer and actual cards/peripherals; bring up the board using external reset and a monitor ROM. Timing knobs remain firmware-programmable via reprogramming the CPLD, not through the system register.
