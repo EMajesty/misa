@@ -53,6 +53,10 @@ This evaluates the actual source equations with ideal zero-delay logic and simul
 
 The initial CUPL compile spent over an hour at full CPU utilization even with M1 minimization. Declare 25 shared combinatorial decode/handshake expressions as physical PINNODE feedback nodes to constrain SOP expansion. This preserves the equation semantics and pin assignments, but consumes buried macrocell/routing resources and may change propagation delays. This is a compilation workaround candidate, not a measured fit result. If M1 still stalls, try M0 (no minimization) to isolate compiler optimization from fitting; preserve the console/log and generated PLA if available.
 
+## Fitter routing constraints (revision 03)
+
+The revision 02 fitter report (`misa.fit`, 2026-12-18) reaches placement with 80/128 macrocells shown in the incomplete allocation. LABs A/B/F reach 40/40 fan-in; the report also creates twelve separate asynchronous reset patch nodes after collapsing the shared `beat` signal. The fitted equations inline the upper address decode rather than retaining `io_base`. Revision 03 sets Microchip fitter PROPERTY options: keep physical pin preassignments, preserve shared `beat`, `io_base`, `inc`, and `mapped` feedback using `soft_buffer`, and enable hardware XOR synthesis for the counter. Verify options and retained feedback in the next report. No logical equations or pin declarations changed. The previous report is evidence of a failed fit, not a valid build.
+
 ## Vendor compile / routing gate
 
 Install Microchip WinCUPL II (or legacy WinCUPL with ATF15xx fitter) from https://www.microchip.com/en-us/development-tool/WinCUPL . Open `src/cpld/misa_glue.pld` and perform device-dependent compile for F1508ISPPLCC84. Do not select automatic pin assignment for physical pins. Check actual fitter speed grade and enable ISP; ensure power-down disabled. Retain generated compiler/fitter report, pinout, timing report and JEDEC as build evidence (do not program an unreviewed JEDEC into hardware).

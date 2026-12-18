@@ -1,12 +1,19 @@
 Name MISA;
 PartNo 001;
 Date 12/18/2026;
-Revision 02;
+Revision 03;
 Designer MISA;
 Company MISA;
 Assembly None;
 Location U6;
 Device F1508ISPPLCC84;
+
+/* Do not trade away physical pin assignments or shared decode/reset
+   feedback to reduce the nominal macrocell count. Rev02 fit collapsed
+   beat/io_base and exhausted several 40-input LAB routing matrices. */
+PROPERTY ATMEL { preassign = keep };
+PROPERTY ATMEL { soft_buffer = beat, io_base, inc, mapped };
+PROPERTY ATMEL { xor_synthesis = on };
 
 /* Routing candidate, NOT fitted. All physical levels explicit.
    Pin mapping extracted from pcb/misa.kicad_sch, U6.
